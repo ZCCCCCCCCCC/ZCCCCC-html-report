@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致谢</title>
+    <link rel="stylesheet" href="../fonts.css">
+    <style>
+        :root { --bg-deep: #060b1a; --accent: #3b82f6; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: var(--bg-deep); font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+
+        .slide-container {
+            width: 1920px; height: 1080px; margin: 0 auto;
+            background:
+                radial-gradient(ellipse 120% 80% at 20% 80%, rgba(30,64,175,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse 80% 100% at 80% 20%, rgba(16,185,129,0.15) 0%, transparent 60%),
+                linear-gradient(180deg, #060b1a 0%, #0a1628 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; color: white; overflow: hidden;
+        }
+
+        .grid-overlay {
+            position: absolute; inset: 0; z-index: 1; opacity: 0.05;
+            background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 80%);
+        }
+
+        .light-beam {
+            position: absolute; z-index: 2; width: 1.5px; height: 1000px;
+            background: linear-gradient(to bottom, transparent, rgba(147,197,253,0.3) 50%, transparent);
+            transform-origin: center; animation: beamSway 18s ease-in-out infinite;
+        }
+        @keyframes beamSway {
+            0%, 100% { transform: rotate(22deg) translateX(0); opacity: 0.4; }
+            50% { transform: rotate(32deg) translateX(60px); opacity: 0.8; }
+        }
+
+        .orbital-ring {
+            position: absolute; border-radius: 50%;
+            border: 1px solid rgba(96,165,250,0.12); z-index: 5;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            animation: ringPulse 12s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.04); opacity: 1; }
+        }
+
+        .content { z-index: 20; text-align: center; max-width: 1400px; position: relative; }
+        .subtitle { font-size: 36px; font-weight: 500; color: #93c5fd; letter-spacing: 10px; text-transform: uppercase; margin-bottom: 70px; opacity: 0; animation: fadeInUp 1s ease-out forwards 0.5s; }
+
+        .main-title {
+            font-size: 110px; font-weight: 900; line-height: 1.1; margin-bottom: 50px; letter-spacing: 12px;
+            background: linear-gradient(135deg, #fff 0%, #93c5fd 25%, #10b981 50%, #93c5fd 75%, #fff 100%);
+            background-size: 300% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 40px rgba(59,130,246,0.3));
+            animation:
+                softFocusIn 1.5s cubic-bezier(0.16,1,0.3,1) forwards,
+                shine 10s linear infinite;
+        }
+        @keyframes shine { to { background-position: 300% center; } }
+        @keyframes softFocusIn {
+            from { transform: scale(1.2); filter: blur(15px); opacity: 0; letter-spacing: 30px; }
+            to { transform: scale(1); filter: blur(0); opacity: 1; letter-spacing: 12px; }
+        }
+
+        .accent-line { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 70px; }
+        .accent-line .seg { height: 4px; border-radius: 2px; animation: segPulse 3s infinite ease-in-out; }
+        .accent-line .seg:nth-child(1) { width: 60px; background: #60a5fa; animation-delay: 0s; }
+        .accent-line .seg:nth-child(2) { width: 12px; background: #10b981; animation-delay: 0.4s; }
+        .accent-line .seg:nth-child(3) { width: 100px; background: #3b82f6; animation-delay: 0.8s; box-shadow: 0 0 20px rgba(59,130,246,0.5); }
+        .accent-line .seg:nth-child(4) { width: 12px; background: #10b981; animation-delay: 1.2s; }
+        .accent-line .seg:nth-child(5) { width: 60px; background: #60a5fa; animation-delay: 1.6s; }
+        @keyframes segPulse {
+            0%, 100% { transform: scaleX(1); opacity: 0.6; }
+            50% { transform: scaleX(1.3); opacity: 1; filter: brightness(1.5); }
+        }
+
+        .info { font-size: 30px; color: #cbd5e1; font-weight: 500; letter-spacing: 3px; opacity: 0; animation: fadeIn 1s ease forwards 1.8s; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .footer-logo { position: absolute; bottom: 60px; left: 80px; font-size: 22px; opacity: 0.4; color: #94a3b8; letter-spacing: 2px; z-index: 20; }
+        .date-box { position: absolute; bottom: 60px; right: 80px; font-size: 22px; opacity: 0.4; color: #94a3b8; z-index: 20; }
+        @keyframes fadeInUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .particle { position: absolute; border-radius: 50%; pointer-events: none; z-index: 5; animation: floatUp var(--duration) infinite linear backwards; }
+        @keyframes floatUp {
+            from { transform: translateY(1100px); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            to { transform: translateY(-100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container" id="container">
+        <div class="grid-overlay"></div>
+        <div class="light-beam" style="top:-300px;left:30%;transform:rotate(25deg);"></div>
+        <div class="light-beam" style="top:-300px;left:70%;transform:rotate(-25deg);animation-delay:-6s; background: linear-gradient(to bottom, transparent, rgba(16,185,129,0.2) 50%, transparent);"></div>
+        <div class="light-beam" style="top:-400px;left:50%;transform:rotate(5deg);height:1200px;animation-delay:-12s;opacity:0.3;"></div>
+
+        <div class="orbital-ring" style="width:860px;height:860px;"></div>
+        <div class="orbital-ring" style="width:1080px;height:1080px;animation-delay:-5s;border-color:rgba(16,185,129,0.1);"></div>
+        <div class="orbital-ring" style="width:660px;height:660px;animation-delay:-10s;border-color:rgba(147,197,253,0.15);"></div>
+
+        <div class="content">
+            <div class="subtitle">PRESENTATION SUBTITLE</div>
+            <h1 class="main-title">感谢聆听 · 敬请指导</h1>
+            <div class="accent-line">
+                <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+            </div>
+            <div class="info">组织机构名称</div>
+        </div>
+
+        <div class="footer-logo">DIGITAL TRANSFORMATION 2026</div>
+        <div class="date-box">2026.05</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 2;
+            p.style.width = size + 'px'; p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.setProperty('--duration', Math.random() * 10 + 10 + 's');
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.background = i % 5 === 0 ? '#10b981' : '#3b82f6';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>

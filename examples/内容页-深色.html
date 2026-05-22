@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深色内容页</title>
+    <link rel="stylesheet" href="../tailwind.css">
+    <link rel="stylesheet" href="../fonts.css">
+    <style>
+        :root {
+            --chapter-color: #10b981;
+            --chapter-dark: #047857;
+            --bg-dark: #020617;
+        }
+
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background-color: var(--bg-dark); margin: 0; overflow: hidden; color: white; }
+
+        .slide-container {
+            width: 1920px; height: 1080px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(16,185,129,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(59,130,246,0.08) 0%, transparent 40%),
+                #020617;
+            padding: 60px 100px; box-sizing: border-box;
+            display: flex; flex-direction: column; position: relative;
+            margin: 0 auto; overflow: hidden;
+        }
+
+        /* Tech grid background */
+        .slide-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px);
+            background-size: 50px 50px; z-index: 1; pointer-events: none;
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute; font-size: 320px; font-weight: 950;
+            color: rgba(255,255,255,0.06); white-space: nowrap;
+            z-index: 0; pointer-events: none; letter-spacing: 30px;
+            text-transform: uppercase; font-family: 'Inter', sans-serif;
+            user-select: none; top: 5%; left: 5%;
+        }
+
+        /* Content layer */
+        .content-layer { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; }
+
+        .ppt-title {
+            font-size: 44px; font-weight: 900; color: #f1f5f9;
+            border-left: 10px solid var(--chapter-color);
+            padding-left: 24px; margin: 0 0 30px 0;
+            line-height: 1.15;
+        }
+
+        /* Cards for dark theme */
+        .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; }
+
+        .dark-card {
+            background: rgba(15,23,42,0.85); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
+            padding: 28px; transition: transform 0.35s, box-shadow 0.35s;
+        }
+        .dark-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.15);
+        }
+        .dark-card h3 {
+            font-size: 22px; font-weight: 900; color: #f1f5f9;
+            margin: 0 0 12px 0;
+        }
+        .dark-card p { font-size: 15px; color: #94a3b8; line-height: 1.7; margin: 0; }
+
+        .insight-bar {
+            margin-top: 24px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--chapter-dark), var(--chapter-color));
+            border-radius: 12px; padding: 14px 28px;
+            display: flex; align-items: center; gap: 14px;
+            color: white; font-size: 15px; font-weight: 600;
+        }
+        .insight-bar svg { width: 28px; height: 28px; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- TIP: Change watermark text per slide -->
+        <div class="watermark">STRATEGY</div>
+
+        <div class="content-layer">
+            <h1 class="ppt-title">深色内容页 — 适合战略蓝图、架构总览</h1>
+
+            <div class="card-grid">
+                <div class="dark-card">
+                    <h3>模块一</h3>
+                    <p>深色卡片使用 rgba(15,23,42,0.85) 毛玻璃背景，border 为半透明白色，hover 上浮 6px。</p>
+                </div>
+                <div class="dark-card">
+                    <h3>模块二</h3>
+                    <p>科技网格背景 + 水印大字 + 章节色光斑营造深色科技感。适合展示架构图、路线图。</p>
+                </div>
+                <div class="dark-card">
+                    <h3>模块三</h3>
+                    <p>改 :root 里的 --chapter-color 即可切换全页强调色，包括标题左边框、卡片前缀条、底部洞察条。</p>
+                </div>
+            </div>
+
+            <div class="insight-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18h6"/><path d="M10 22h4"/>
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17h8v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/>
+                </svg>
+                <span>关键结论：深色页适合战略级内容，浅色页适合数据/文本密集型内容。</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>演示目录</title>
+    <link rel="stylesheet" href="../tailwind.css">
+    <link rel="stylesheet" href="../fonts.css">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #060b1a; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+
+        .slide-container {
+            width: 1920px; height: 1080px; margin: 0 auto;
+            background:
+                radial-gradient(ellipse 100% 80% at 15% 15%, rgba(30,64,175,0.35) 0%, transparent 55%),
+                radial-gradient(ellipse 80% 70% at 85% 85%, rgba(37,99,235,0.2) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(59,130,246,0.08) 0%, transparent 70%),
+                linear-gradient(180deg, #0b1225 0%, #0f172a 50%, #0a1628 100%);
+            padding: 70px 130px; box-sizing: border-box;
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+            color: white;
+        }
+
+        .grid-overlay {
+            position: absolute; inset: 0; z-index: 0; opacity: 0.04; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 25%, transparent 80%);
+        }
+        .orbital-ring {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 2;
+            border: 1px solid rgba(96,165,250,0.08);
+            animation: ringPulse 14s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+            50% { transform: translate(-50%, -50%) scale(1.03); opacity: 0.8; }
+        }
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(100px); z-index: 1; pointer-events: none;
+            animation: blobFloat 18s infinite ease-in-out;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            50% { transform: translate(60px, -40px) scale(1.1); opacity: 0.55; }
+        }
+
+        .header { display: flex; align-items: center; gap: 28px; margin-bottom: 60px; position: relative; z-index: 10; }
+        .header .bar {
+            width: 10px; height: 90px;
+            background: linear-gradient(180deg, #60a5fa, #2563eb, #1e3a8a);
+            border-radius: 5px; box-shadow: 0 0 20px rgba(37,99,235,0.4);
+            animation: barGlow 3s ease-in-out infinite;
+        }
+        @keyframes barGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37,99,235,0.4); }
+            50% { box-shadow: 0 0 40px rgba(59,130,246,0.7); }
+        }
+        .header h1 { font-size: 90px; font-weight: 900; color: #f1f5f9; letter-spacing: -2px; }
+        .header h1 span { font-size: 32px; color: #60a5fa; margin-left: 20px; font-weight: 500; letter-spacing: 12px; opacity: 0.8; }
+
+        .grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; position: relative; z-index: 10;
+        }
+        .item {
+            background: rgba(255,255,255,0.04); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;
+            padding: 42px 48px; display: flex; align-items: center; gap: 32px;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer; text-decoration: none; color: inherit;
+            position: relative; overflow: hidden;
+        }
+        .item::before {
+            content: ''; position: absolute; inset: 0; border-radius: 24px;
+            background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.06) 0%, transparent 70%);
+            pointer-events: none; transition: opacity 0.4s;
+        }
+        .item:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.05) inset;
+        }
+        .item:hover::before { opacity: 2; }
+
+        .item .num {
+            width: 80px; height: 80px; border-radius: 20px; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 34px; font-weight: 900; color: white; flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .item:hover .num { transform: scale(1.08); }
+
+        .item .info { flex: 1; }
+        .item .info .ch { font-size: 28px; font-weight: 900; color: #f1f5f9; margin-bottom: 8px; transition: color 0.3s; }
+        .item .info .en { font-size: 14px; color: #94a3b8; line-height: 1.6; transition: color 0.3s; font-weight: 500; }
+        .item:hover .info .en { color: #cbd5e1; }
+
+        .particle {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 3;
+            animation: rise var(--duration) infinite linear backwards;
+            box-shadow: 0 0 5px 1px rgba(96,165,250,0.3);
+        }
+        @keyframes rise {
+            from { transform: translateY(0) scale(0); opacity: 0; }
+            10% { opacity: 0.2; }
+            85% { opacity: 0.2; }
+            to { transform: translateY(-1120px) scale(0.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container" id="container">
+    <div class="grid-overlay"></div>
+
+    <div class="orbital-ring" style="width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="orbital-ring" style="width:1050px;height:1050px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-6s;border-color:rgba(96,165,250,0.04);"></div>
+
+    <div class="blob" style="top:-250px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,0.2) 0%,transparent 70%);"></div>
+    <div class="blob" style="bottom:-200px;left:-150px;width:550px;height:550px;background:radial-gradient(circle,rgba(59,130,246,0.15) 0%,transparent 70%);animation-delay:-9s;"></div>
+
+    <div class="header">
+        <div class="bar"></div>
+        <h1>目录 <span>CONTENTS</span></h1>
+    </div>
+
+    <div class="grid">
+        <!-- Chapter cards — link to transition pages -->
+        <a class="item" href="C01-01-过渡页1.html">
+            <div class="num" style="background:linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 8px 28px rgba(37,99,235,0.3);">01</div>
+            <div class="info"><div class="ch">第一章标题</div><div class="en">章节描述，简要说明本章内容要点。</div></div>
+        </a>
+        <a class="item" href="C02-01-过渡页2.html">
+            <div class="num" style="background:linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 8px 28px rgba(99,102,241,0.3);">02</div>
+            <div class="info"><div class="ch">第二章标题</div><div class="en">章节描述，简要说明本章内容要点。</div></div>
+        </a>
+        <!-- Add more chapter cards as needed -->
+    </div>
+</div>
+
+<script>
+    const container = document.getElementById('container');
+    for (let i = 0; i < 25; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1.5;
+        p.style.width = size + 'px'; p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = -(Math.random() * 200) + 'px';
+        p.style.setProperty('--duration', Math.random() * 12 + 12 + 's');
+        p.style.animationDelay = Math.random() * 16 + 's';
+        p.style.background = i % 4 === 0 ? '#f59e0b' : '#93c5fd';
+        container.appendChild(p);
+    }
+</script>
+</body>
+</html>

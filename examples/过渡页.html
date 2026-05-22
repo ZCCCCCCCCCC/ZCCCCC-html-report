@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>章节过渡页</title>
+    <link rel="stylesheet" href="../fonts.css">
+    <style>
+        :root { --accent: #3b82f6; --accent2: #60a5fa; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #060b1a; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+
+        .slide-container {
+            width: 1920px; height: 1080px; margin: 0 auto;
+            background:
+                radial-gradient(ellipse 100% 70% at 30% 20%, rgba(30,64,175,0.4) 0%, transparent 55%),
+                radial-gradient(ellipse 70% 60% at 70% 80%, rgba(37,99,235,0.2) 0%, transparent 55%),
+                linear-gradient(180deg, #0b1225 0%, #0f172a 50%, #0a1628 100%);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+
+        .grid-overlay {
+            position: absolute; inset: 0; z-index: 0; opacity: 0.04; pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 75%);
+        }
+        .orbital-ring {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 2;
+            border: 1px solid rgba(96,165,250,0.1);
+            animation: ringPulse 14s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+            50% { transform: translate(-50%, -50%) scale(1.03); opacity: 0.8; }
+        }
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(100px); z-index: 1; pointer-events: none;
+            animation: blobFloat 18s infinite ease-in-out;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+            50% { transform: translate(60px, -40px) scale(1.12); opacity: 0.55; }
+        }
+
+        .content { text-align: center; z-index: 10; animation: fadeInContent 1.2s cubic-bezier(0.16,1,0.3,1); }
+        @keyframes fadeInContent {
+            from { opacity: 0; transform: translateY(40px); filter: blur(8px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .chapter-num { font-size: 56px; font-weight: 800; letter-spacing: 16px; margin-bottom: 30px; color: var(--accent2); opacity: 0.6; text-transform: uppercase; }
+        .chapter-title {
+            font-size: 110px; font-weight: 900; letter-spacing: 6px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 40%, var(--accent2) 70%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 8s linear infinite;
+            filter: drop-shadow(0 0 24px rgba(59,130,246,0.2));
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .accent-line { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 50px; }
+        .accent-line .seg { height: 4px; border-radius: 2px; animation: segPulse 3s infinite ease-in-out; }
+        .accent-line .seg:nth-child(1) { width: 50px; background: var(--accent2); animation-delay: 0s; }
+        .accent-line .seg:nth-child(2) { width: 12px; background: var(--accent2); animation-delay: 0.3s; opacity: 0.6; }
+        .accent-line .seg:nth-child(3) { width: 90px; background: var(--accent); animation-delay: 0.6s; box-shadow: 0 0 14px rgba(59,130,246,0.5); }
+        .accent-line .seg:nth-child(4) { width: 12px; background: var(--accent2); animation-delay: 0.9s; opacity: 0.6; }
+        .accent-line .seg:nth-child(5) { width: 50px; background: var(--accent2); animation-delay: 1.2s; }
+        @keyframes segPulse {
+            0%, 100% { transform: scaleY(1); opacity: 0.7; }
+            50% { transform: scaleY(2); opacity: 1; }
+        }
+
+        .bg-text {
+            position: absolute; font-size: 420px; font-weight: 900;
+            color: rgba(255,255,255,0.015); z-index: 1; pointer-events: none;
+            white-space: nowrap; text-transform: uppercase; letter-spacing: 40px;
+        }
+        .particle {
+            position: absolute; border-radius: 50%; pointer-events: none; z-index: 3;
+            animation: rise var(--duration) infinite linear backwards;
+            box-shadow: 0 0 4px 1px rgba(96,165,250,0.3);
+        }
+        @keyframes rise {
+            from { transform: translateY(0) scale(0); opacity: 0; }
+            10% { opacity: 0.18; }
+            85% { opacity: 0.18; }
+            to { transform: translateY(-1120px) scale(0.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container" id="container">
+        <div class="grid-overlay"></div>
+        <div class="orbital-ring" style="width:750px;height:750px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+        <div class="orbital-ring" style="width:1000px;height:1000px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-6s;border-color:rgba(96,165,250,0.05);"></div>
+
+        <div class="blob" style="top:-250px;left:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,0.25) 0%,transparent 70%);"></div>
+        <div class="blob" style="bottom:-200px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,0.18) 0%,transparent 70%);animation-delay:-9s;"></div>
+
+        <!-- TIP: Change watermarks per chapter -->
+        <div class="bg-text" style="top:-100px;left:-80px;">CHAPTER</div>
+        <div class="bg-text" style="bottom:-100px;right:-80px;">OVERVIEW</div>
+
+        <div class="content">
+            <!-- TIP: CHAPTER 01 → CHAPTER 02 etc. -->
+            <div class="chapter-num">CHAPTER 01</div>
+            <!-- TIP: Change chapter title text and --accent / --accent2 colors -->
+            <div class="chapter-title">章节标题</div>
+            <div class="accent-line"><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 3.5 + 1.5;
+            p.style.width = size + 'px'; p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.bottom = -(Math.random() * 200) + 'px';
+            p.style.setProperty('--duration', Math.random() * 12 + 10 + 's');
+            p.style.animationDelay = Math.random() * 14 + 's';
+            p.style.background = '#93c5fd';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
