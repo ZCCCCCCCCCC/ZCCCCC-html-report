@@ -1,0 +1,73 @@
+/* Shared slide treatment from the original light/dark examples. */
+.report-page {
+    --chapter-color: #3b82f6;
+    --chapter-dark: #1e3a8a;
+    --accent: #f59e0b;
+    --ink: #0f172a;
+    --muted: #475569;
+    --glass: rgba(255,255,255,.70);
+    --line: rgba(148,163,184,.32);
+    --soft: rgba(255,255,255,.43);
+    --surface: linear-gradient(135deg,#eff6ff,#dbeafe 56%,#bfdbfe);
+    margin: 0;
+    font-family: Inter,"Noto Sans SC",sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+}
+.report-page[data-theme="dark"] {
+    --ink: #f1f5f9;
+    --muted: #cbd5e1;
+    --glass: rgba(15,23,42,.83);
+    --line: rgba(148,163,184,.26);
+    --soft: rgba(30,41,59,.62);
+    --surface: radial-gradient(ellipse at 8% 0%,#162447 0%,transparent 57%),
+               radial-gradient(ellipse at 96% 100%,#093443 0%,transparent 55%),#020617;
+}
+.report-page .slide-container { width:1920px; height:1080px; padding:40px 60px; position:relative; overflow:hidden; }
+.report-page[data-theme="dark"] .slide-container::before {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image: radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:42px 42px;
+}
+.report-page .slide-container > * { position:relative; }
+.report-page .ppt-title { font-size:44px; font-weight:900; border-left:10px solid var(--chapter-color); padding-left:24px; line-height:1.18; }
+.report-page .component-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:26px; gap:24px; }
+.sample-note { font-size:19px; color:var(--muted); padding:7px 13px; border:1px solid var(--line); border-radius:8px; background:var(--soft); text-align:right; }
+.report-page h2 { font-weight:900; font-size:31px; line-height:1.2; }
+.report-page h3 { font-weight:800; font-size:25px; line-height:1.2; }
+.report-page p,.report-page li { font-size:21px; line-height:1.43; }
+.report-page small { font-size:17px; color:var(--muted); }
+.report-page .muted { color:var(--muted); }
+.report-page :where(a,button,input,select,summary):focus-visible { outline:3px solid var(--chapter-color); outline-offset:4px; }
+.report-page [hidden] { display:none!important; }
+.glass-card {
+    background:var(--glass); border:1px solid var(--line); border-radius:22px; padding:22px 26px;
+    backdrop-filter:blur(20px); box-shadow:0 9px 26px rgba(2,6,23,.06); min-width:0; overflow-wrap:anywhere;
+}
+.bento-grid { display:grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap:18px; }
+.bento-grid > * { grid-column:span var(--span,2); }
+.brand-card { border-top:4px solid var(--chapter-color); }
+.brand-head { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.brand-logo { display:grid; place-items:center; width:52px; height:52px; background:var(--chapter-dark); color:white; border-radius:13px; flex:none; font-weight:900; font-size:20px; }
+.brand-logo img { width:78%; height:78%; object-fit:contain; }
+.brand-products { display:grid; gap:8px; }
+.product { position:relative; padding:12px 135px 12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--soft); min-height:76px; }
+.product strong { display:block; font-size:21px; }
+.product strong.product-title { display:flex; gap:7px; align-items:flex-start; }
+.product-title .brand-logo { width:28px; height:28px; font-size:14px; border-radius:7px; }
+.product .price { position:absolute; top:10px; right:12px; padding:3px 8px; border-radius:7px; color:var(--ink); background:var(--soft); border:1px solid var(--line); font-size:17px; text-align:right; max-width:122px; }
+.product details { font-size:17px; margin-top:3px; }
+.product details[open] { margin-bottom:2px; }
+.product details p { font-size:17px; }
+.recommendations { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.recommendation { border-left:4px solid var(--chapter-color); padding:17px 20px; }
+.recommendation p { font-size:19px; margin:5px 0; }
+.recommendation .marks { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+.recommendation .marks .brand-logo { width:35px; height:35px; border-radius:9px; font-size:15px; }
+.button-like { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--soft); font-size:19px; font-weight:700; }
+.button-like:hover { border-color:var(--chapter-color); }
+.report-caption { padding:10px 16px; border-left:5px solid var(--chapter-color); background:var(--soft); border-radius:8px; }
+.tab-row { display:flex; align-items:stretch; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+.tab-row [role="tab"] { padding:10px 20px; font-size:21px; font-weight:760; border-radius:11px; border:1px solid var(--line); background:var(--soft); text-align:center; }
+.tab-row [role="tab"][aria-selected="true"] { background:var(--chapter-dark); color:white; border-color:var(--chapter-color); box-shadow:inset 0 -3px var(--chapter-color); }
+.report-tabs [role="tabpanel"]:focus-visible { outline:3px solid var(--chapter-color); outline-offset:4px; }

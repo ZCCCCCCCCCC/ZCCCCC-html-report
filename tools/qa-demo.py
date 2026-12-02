@@ -33,6 +33,9 @@ class DemoHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, url):
         path = Path(super().translate_path(url))
+        components = Path(self.directory) / "qa-components"
+        if path.is_relative_to(components):
+            return str(Path(self.directory).parent / "components" / path.relative_to(components))
         checkout = Path(self.directory) / "checkout"
         if path.is_relative_to(checkout):
             tail = path.relative_to(checkout)
@@ -141,7 +144,8 @@ def browser_suite(output, temp, bundle, origin, browser, suite, headed, npx):
     started = timestamp()
     options = {"origin": origin, "fileEntry": (bundle / "index.html").as_uri(), "suite": suite}
     script = temp / f"audit-{suite}.js"
-    source = (TESTS / "presentation-audit.js").read_text(encoding="utf-8")
+    name = "component-audit.js" if suite.startswith("g") else "presentation-audit.js"
+    source = (TESTS / name).read_text(encoding="utf-8")
     script.write_text(source.replace('"__REPORT_QA_OPTIONS__"', json.dumps(options, ensure_ascii=False)), encoding="utf-8")
     session = f"report-qa-{uuid4().hex[:10]}"
     cli = [npx, "--package", f"@playwright/cli@{CLI_VERSION}", "playwright-cli", f"-s={session}"]
@@ -179,7 +183,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--browser", choices=["chrome", "msedge"], default="chrome")
     parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--suite", choices=["layout", "input", "transitions"], action="append")
+    parser.add_argument("--suite", choices=["layout", "input", "transitions", "g04", "g05", "g06", "g07", "g08"], action="append")
     args = parser.parse_args()
     output = args.output.resolve()
     (output / "screenshots").mkdir(parents=True, exist_ok=True)
@@ -190,8 +194,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="zc-report-qa-") as directory:
         temp = Path(directory)
         bundle = temp / "demo"
-        subprocess.run([sys.executable, str(ROOT / "tools/stage-examples.py"), str(bundle)], check=True,
-                       capture_output=True)
+        requested = args.suite or ["layout", "input", "transitions"]
+        base = [sys.executable, str(ROOT / "tools/stage-examples.py")]
+        subprocess.run([*base, str(bundle)], check=True, capture_output=True)
         static = static_checks(bundle, temp)
         write_json(output / "assets-validation.json", static)
         handler = functools.partial(DemoHandler, directory=bundle)
@@ -200,8 +205,16 @@ def main():
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
-                for suite in args.suite or ["layout", "input", "transitions"]:
-                    results = browser_suite(output, temp, bundle, origin, args.browser, suite, not args.headless, npx)
+                component_bundle = temp / "components"
+                if any(suite.startswith("g") for suite in requested):
+                    subprocess.run([*base, str(component_bundle), "--components"], check=True, capture_output=True)
+                    static.append(asset_case(component_bundle, "A05-component-bundle"))
+                    write_json(output / "assets-validation.json", static)
+                for suite in requested:
+                    is_component = suite.startswith("g")
+                    results = browser_suite(output, temp, component_bundle if is_component else bundle,
+                                            origin + ("/qa-components" if is_component else ""),
+                                            args.browser, suite, not args.headless, npx)
                     write_json(output / f"{suite}.json", results)
                     suites[suite] = results
                     print(f"{suite}: " + ", ".join(f"{t['id']}={t['status']}" for t in results["tests"]), flush=True)

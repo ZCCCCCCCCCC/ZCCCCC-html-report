@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 CSS_URL = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]+))\s*\)""", re.I)
 CSS_IMPORT = re.compile(r"""@import\s+["']([^"']+)["']""", re.I)
 CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
-PAGE_URL = re.compile(r"""\burl\s*:\s*["']([^"']+)["']""")
+PAGE_URL = re.compile(r"""\burl["']?\s*:\s*["']([^"']+)["']""")
 ASSET_ID = re.compile(r"[a-z0-9][a-z0-9._-]*")
 SENSITIVE = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|[?&](?:token|api_key|access_token|password)=[^\s\"']+"
