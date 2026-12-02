@@ -1,0 +1,36 @@
+{
+  "useAssetManifest": true,
+  "groups": [
+    {
+      "label": "平面图 A",
+      "title": "平面图 A · 相同视角",
+      "before": "demo-view-a-before",
+      "after": "demo-view-a-after",
+      "altBefore": "平面图 A 原图示意",
+      "altAfter": "平面图 A 优化色彩示意",
+      "need": "核对同视角图层的前后差异。",
+      "approach": "拖动图中分隔线或用键盘箭头调整原图比例。",
+      "value": "检查展示变化时，保留同一视角和图形边界。"
+    },
+    {
+      "label": "平面图 B",
+      "title": "平面图 B · 第二图组",
+      "before": "demo-view-b-before",
+      "after": "demo-view-b-after",
+      "altBefore": "平面图 B 原图示意",
+      "altAfter": "平面图 B 优化色彩示意",
+      "need": "在不同示意图组间切换。",
+      "approach": "切换后滑块回到 50%。",
+      "value": "每组单独核对，不混淆原图与优化图。"
+    },
+    {
+      "label": "预览图待补",
+      "title": "缺失素材状态",
+      "before": "demo-view-a-before",
+      "after": "demo-picture-missing",
+      "need": "确认缺少一张图时的现场提示。",
+      "approach": "素材录入后按清单核对。",
+      "value": "保留缺失说明，不构造替代结果。"
+    }
+  ]
+}

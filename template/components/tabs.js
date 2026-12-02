@@ -13,7 +13,8 @@
         let current = -1;
         const buttons = items.map((item, index) => {
             const button = el("button", {type:"button", id:id + "-tab-" + index, role:"tab", "aria-selected":"false",
-                tabindex:"-1", "aria-controls":panels[index].id}, item.label);
+                tabindex:"-1", "aria-controls":panels[index].id},
+                item.thumbnail ? el("img", {class:"tab-thumbnail",src:item.thumbnail,alt:""}) : null, item.label);
             button.addEventListener("click", () => select(index));
             button.addEventListener("keydown", event => {
                 const destinations = {ArrowLeft:(index + items.length - 1) % items.length,

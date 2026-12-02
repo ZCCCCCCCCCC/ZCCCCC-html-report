@@ -33,6 +33,7 @@ async (page) => {
         await page.locator(".page-item[aria-current=page]").waitFor();
         await page.locator("#effect-selector").selectOption("none");
         await page.getByRole("button", {name:new RegExp(title)}).click();
+        await slide.getByRole("heading", {level:1,name:title,exact:true}).waitFor();
         await slide.locator("[data-view] > *").first().waitFor();
         assert(!(await slide.locator("[data-component-error]").count()), "Component failed to render");
     }
@@ -287,6 +288,139 @@ async (page) => {
             await page.waitForTimeout(450);
             await image("storyboard-1280");
             return fits();
+        });
+    }
+    if (options.suite === "g08") {
+        await run("G08-compare", "相同画幅、多图组切换、鼠标拖动、键盘和触摸", async () => {
+            await open("同视角图片对比");
+            const group = slide.getByRole("tablist", {name:"同视角图组"});
+            const slider = slide.getByRole("slider", {name:"原图可见比例"});
+            const before = await active();
+            assert(await slider.inputValue() === "50", "Invalid initial position");
+            const sizes = await slide.locator(".compare-window img").evaluateAll(imgs =>
+                imgs.map(img => [img.naturalWidth,img.naturalHeight]));
+            assert(sizes.length === 2 && sizes.every(([width,height]) => width === 1280 && height === 640),
+                "Images are not registered to the same sample view");
+            const box = await slide.locator(".compare-window").boundingBox();
+            const y = box.y + box.height/2;
+            await page.mouse.move(box.x+box.width*.28,y);
+            await page.mouse.down();
+            await page.mouse.move(box.x+box.width*.76,y,{steps:7});
+            await page.mouse.up();
+            const mouse = Number(await slider.inputValue());
+            assert(mouse >= 74 && mouse <= 77, "Image divider did not track pointer");
+            await page.keyboard.press("ArrowLeft");
+            assert(Number(await slider.inputValue()) === mouse-1 && await active() === before, "Range arrow was not local");
+            await image("compare-drag");
+            await group.getByRole("tab", {name:"平面图 B"}).click();
+            assert(await slider.inputValue() === "50" && await slide.locator('img[src*="view-b"]').count() === 2, "Switching pairs retained the former view");
+            const cdp = await page.context().newCDPSession(page);
+            try {
+                await cdp.send("Emulation.setTouchEmulationEnabled", {enabled:true,maxTouchPoints:1});
+                await cdp.send("Input.dispatchTouchEvent", {type:"touchStart",touchPoints:[{x:box.x+box.width*.5,y}]});
+                await cdp.send("Input.dispatchTouchEvent", {type:"touchMove",touchPoints:[{x:box.x+box.width*.81,y}]});
+                await cdp.send("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
+                assert(Number(await slider.inputValue()) >= 76, "Touch pointer could not drag the comparison");
+            } finally {
+                await cdp.send("Emulation.setTouchEmulationEnabled", {enabled:false});
+                await cdp.detach();
+            }
+            await image("compare-view-b");
+            await group.getByRole("tab", {name:"预览图待补"}).click();
+            assert(await slide.locator(".media-placeholder").isVisible() && await slide.getByRole("slider").count() === 0,
+                "Missing half constructed an invalid comparison");
+            await image("compare-missing");
+            return fits();
+        });
+        await run("G08-media", "真实软件截图、图片全屏、原生录像播放和快进、缺失反馈", async () => {
+            await open("媒体与软件预览");
+            await slide.getByRole("button", {name:"全屏"}).click();
+            await page.waitForFunction(() => !!document.fullscreenElement);
+            await slide.locator(".media-frame img").evaluate(img => img.ownerDocument.exitFullscreen());
+            await page.waitForFunction(() => !document.fullscreenElement);
+            await page.waitForTimeout(700);
+            await slide.getByRole("tab", {name:"软件预览"}).click();
+            await slide.locator("img[src*='application.png']").evaluate(img => img.decode());
+            await image("application");
+            await slide.getByRole("tab", {name:"播放器录屏"}).click();
+            await page.waitForTimeout(550);
+            const video = slide.locator(".media-frame video");
+            const box = await video.boundingBox();
+            const scale = (await page.locator("#content-frame").boundingBox()).width / 1920;
+            const x = box.x+24*scale, y = box.y+box.height-48*scale;
+            const measure = () => video.evaluate(item => ({paused:item.paused,t:item.currentTime,duration:item.duration,
+                seekable:item.seekable.length ? item.seekable.end(0) : 0}));
+            await page.mouse.move(x,y);
+            await page.waitForTimeout(100);
+            await page.mouse.click(x,y);
+            await page.waitForTimeout(450);
+            const playing = await measure();
+            assert(!playing.paused && playing.t > 0 && playing.seekable > 2, "Native video could not play");
+            await image("recording-playing");
+            await page.mouse.click(x,y);
+            await page.mouse.click(box.x+box.width*.7,box.y+box.height-22*scale);
+            await page.waitForTimeout(380);
+            const paused = await measure();
+            assert(paused.paused && paused.t > 2, "Native pause/seek failed");
+            await slide.getByRole("tab", {name:"不可用素材"}).click();
+            assert(await slide.locator(".media-placeholder").isVisible() && await slide.locator("video").count() === 0,
+                "Missing video or hidden playback state was retained");
+            await image("media-missing");
+            await slide.getByRole("tab", {name:"本地大图"}).click();
+            await slide.locator(".media-frame img").evaluate(image => image.dispatchEvent(new Event("error")));
+            assert(await slide.getByText("素材加载失败，请检查本地资源。").isVisible(), "Decoder error not surfaced");
+            return {playing,paused,...await fits()};
+        });
+        await run("G08-deliverables", "四类实际成果可访问，受限链接禁用且显示可编辑性", async () => {
+            await open("交付成果");
+            assert(await slide.locator(".deliverable").count() === 5, "Missing deliverable types");
+            const downloads = [];
+            for (const format of ["pptx","docx","xlsx"]) {
+                const card = slide.locator(".deliverable").filter({hasText:format.toUpperCase()});
+                const waiting = page.waitForEvent("download");
+                await card.getByRole("link", {name:"下载示例"}).click();
+                const name = (await waiting).suggestedFilename();
+                assert(name === "sample."+format, "Wrong downloadable file: " + name);
+                downloads.push(name);
+            }
+            const opened = page.waitForEvent("popup");
+            await slide.getByRole("link", {name:"打开示例"}).click();
+            const popup = await opened;
+            try {
+                assert(await popup.getByRole("heading", {name:"HTML 文件访问样本"}).isVisible(), "HTML file could not open");
+            } finally { await popup.close(); }
+            const restricted = slide.locator(".deliverable").filter({hasText:"受限成果示意"});
+            assert(await restricted.getByRole("link").count() === 0 && (await restricted.textContent()).includes("访问受限"),
+                "Restricted sample had an active link");
+            await image("deliverables");
+            return {downloads,...await fits()};
+        });
+        await run("G08-gallery", "离线七项顶部 Tab、案例媒体和简述同步、固定 16:9", async () => {
+            await page.context().setOffline(true);
+            try {
+                await open("七项案例图库",true);
+                const group = slide.getByRole("tablist",{name:"案例图库"});
+                const items = group.getByRole("tab");
+                assert(await items.count() === 7 && await group.locator("img").count() === 6, "Seven-case gallery setup");
+                const before = await active();
+                for (const item of await items.all()) {
+                    await item.click();
+                    const label = await item.textContent();
+                    assert(await slide.locator(".media-facts h2").textContent() === label, "Case description out of sync");
+                    await fits();
+                }
+                assert(await slide.locator(".media-placeholder").isVisible(), "Missing asset not shown");
+                await items.last().focus();
+                await page.keyboard.press("ArrowRight");
+                assert(await items.first().getAttribute("aria-selected") === "true" && await active() === before,
+                    "Gallery tab arrows escaped iframe");
+                await slide.locator(".media-frame img").evaluate(img => img.decode());
+                await image("gallery");
+                await page.setViewportSize({width:1280,height:720});
+                await page.waitForTimeout(530);
+                await image("gallery-1280");
+                return fits();
+            } finally { await page.context().setOffline(false); }
         });
     }
     await run("NET-" + options.suite, "无意外请求或脚本异常", () => {

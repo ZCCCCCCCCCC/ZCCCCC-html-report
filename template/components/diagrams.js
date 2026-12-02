@@ -91,17 +91,22 @@
             el("p", {class:"muted"}, data.branch + "　|　" + data.feedback),replay),diagram,annotation(data.note));
     }
     function maturity(view, data) {
-        const ladder = el("ol", {class:"maturity-ladder"},
-            data.stages.map((item,index) => animated(el("li", {class:"glass-card maturity-step",style:"--height:" + (140+index*44) + "px"},
-                el("span", {class:"step-number"},String(index+1).padStart(2,"0")),
-                el("h3", {},item.title),el("p", {class:"muted"},item.detail)),index)));
-        const versions = el("ol", {class:"version-track"},
-            data.versions.map((entry,index) => animated(el("li", {class:"version-node"},
-                el("b", {},entry.id),el("h3", {},entry.title),el("p", {class:"muted"},entry.detail)),index)));
-        view.replaceChildren(el("section", {class:"glass-card maturity"},
-            el("h2", {}, "四级成熟度阶梯"),ladder),
-        el("section", {class:"glass-card timeline"},el("h2", {}, "版本演进与回退"), versions,
-            el("p", {class:"rollback"},data.rollback)),annotation(data.note));
+        const sections = [];
+        if (data.stages?.length) {
+            const ladder = el("ol", {class:"maturity-ladder",style:"--stages:" + data.stages.length},
+                data.stages.map((item,index) => animated(el("li", {class:"glass-card maturity-step",style:"--height:" + (140+index*44) + "px"},
+                    el("span", {class:"step-number"},String(index+1).padStart(2,"0")),
+                    el("h3", {},item.title),el("p", {class:"muted"},item.detail)),index)));
+            sections.push(el("section", {class:"glass-card maturity"},el("h2", {}, data.stageTitle ?? "四级成熟度阶梯"),ladder));
+        }
+        if (data.versions?.length) {
+            const versions = el("ol", {class:"version-track"}, data.versions.map((entry,index) =>
+                animated(el("li", {class:"version-node"},el("b", {},entry.id),el("h3", {},entry.title),el("p", {class:"muted"},entry.detail)),index)));
+            sections.push(el("section", {class:"glass-card timeline"}, el("h2", {}, "版本演进与回退"),versions,
+                data.rollback ? el("p", {class:"rollback"},data.rollback) : null));
+        }
+        if (data.note) sections.push(annotation(data.note));
+        view.replaceChildren(...sections);
     }
     mount("architecture", architecture);
     mount("relation", relation);

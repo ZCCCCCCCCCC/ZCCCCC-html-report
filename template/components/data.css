@@ -12,6 +12,8 @@
 .rank-bar span { display:block; height:100%; background:linear-gradient(90deg,var(--chapter-dark),var(--chapter-color)); border-radius:6px; }
 .recommend-heading { margin-top:20px; }
 .scenario-list { margin-top:10px; display:grid; gap:6px; }
+.scenario-list li { display:flex; align-items:center; gap:9px; }
+.scenario-list .vendor { width:28px; height:28px; border-radius:7px; font-size:16px; flex:none; }
 .data-metadata { margin-top:14px; padding:12px 20px; font-size:22px; }
 .data-metadata p { margin-top:5px; }
 .cost-rules > p { margin:13px 0; }

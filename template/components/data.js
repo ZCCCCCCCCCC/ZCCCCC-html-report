@@ -90,15 +90,18 @@
             }
             const reference = benchmark.sourceUrl && /^https?:\/\//.test(benchmark.sourceUrl)
                 ? el("a", {href:benchmark.sourceUrl,target:"_blank",rel:"noopener",class:"button-like"}, "来源") : null;
+            const recommendations = (benchmark.recommendations ?? []).filter(item => isSample || item.verified === true);
+            const scenarios = recommendations.length ? el("ul", {class:"scenario-list"}, recommendations.map(item =>
+                el("li", {}, item.logo ? el("img",{class:"vendor",src:item.logo,alt:""}) :
+                    el("span",{class:"vendor","aria-hidden":"true"},item.product.slice(0,1)), item.product + " · " + item.use)))
+                : el("p", {class:"muted"}, "暂无已核验的场景建议。");
             return el("div", {},
                 el("div", {class:"benchmark-grid"},
                     el("article", {class:"glass-card"}, el("h2", {}, "榜单 · " + benchmark.label),
                         el("p", {class:"muted scale"}, scaleValue ?
                             "同口径刻度 " + scaleValue.min + "–" + scaleValue.max + " " + (benchmark.unit ?? "分") : "按名次表达"), list(benchmark.international)),
                     el("article", {class:"glass-card"}, el("h3", {}, "同口径本地模型"), list(benchmark.domestic),
-                        el("h3", {class:"recommend-heading"}, "国产产品 · 场景建议"),
-                        el("ul", {class:"scenario-list"}, (benchmark.recommendations ?? []).map(item =>
-                            el("li", {}, item.product + " · " + item.use))))),
+                        el("h3", {class:"recommend-heading"}, "国产产品 · 场景建议"), scenarios)),
                 el("details", {class:"glass-card data-metadata"}, el("summary", {}, "评价方法与数据来源"),
                     el("p", {}, benchmark.method || "暂无评价方法"),
                     el("p", {}, "发布日期 " + (benchmark.publishedAt ?? "未提供") + " · 查询日期 " +

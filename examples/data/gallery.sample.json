@@ -1,0 +1,75 @@
+{
+  "useAssetManifest": true,
+  "items": [
+    {
+      "label": "效果表达",
+      "asset": "demo-view-a-after",
+      "thumbnail": "demo-view-a-after",
+      "need": "在完整画幅中查看构成。",
+      "approach": "示意颜色层",
+      "value": "图层对比",
+      "caption": "示意颜色层",
+      "alt": "效果表达样本"
+    },
+    {
+      "label": "交通分析",
+      "asset": "demo-view-b-after",
+      "thumbnail": "demo-view-b-after",
+      "need": "在同一画幅定位关键区域。",
+      "approach": "合成线形与标注",
+      "value": "主题摘要",
+      "caption": "合成线形与标注",
+      "alt": "交通分析样本"
+    },
+    {
+      "label": "仿真预览",
+      "asset": "demo-application-webm",
+      "thumbnail": "demo-application-image",
+      "need": "显示样本的播放与进度状态。",
+      "approach": "本机播放器录屏样本",
+      "value": "媒体验证",
+      "caption": "本机播放器录屏样本",
+      "alt": "仿真预览样本"
+    },
+    {
+      "label": "场景沙盘",
+      "asset": "demo-view-a-before",
+      "thumbnail": "demo-view-a-before",
+      "need": "呈现场景素材占位。",
+      "approach": "平面示意图",
+      "value": "构成说明",
+      "caption": "平面示意图",
+      "alt": "场景沙盘样本"
+    },
+    {
+      "label": "专业建模",
+      "asset": "demo-view-b-before",
+      "thumbnail": "demo-view-b-before",
+      "need": "记录待发布的图示视角。",
+      "approach": "独立线形示意",
+      "value": "模型表达",
+      "caption": "独立线形示意",
+      "alt": "专业建模样本"
+    },
+    {
+      "label": "辅助工具",
+      "asset": "demo-application-image",
+      "thumbnail": "demo-application-image",
+      "need": "查看实际运行界面的截图。",
+      "approach": "Chrome 真实截图，数据为样本",
+      "value": "操作说明",
+      "caption": "Chrome 真实截图，数据为样本",
+      "alt": "辅助工具样本"
+    },
+    {
+      "label": "汇报生成",
+      "asset": "demo-picture-missing",
+      "thumbnail": null,
+      "need": "查看暂缺正式材料时的反馈。",
+      "approach": "计划补充素材",
+      "value": "缺失追溯",
+      "caption": "计划补充素材",
+      "alt": "汇报生成样本"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "useAssetManifest": true,
+  "items": [
+    {
+      "label": "本地大图",
+      "asset": "demo-view-a-after",
+      "caption": "合成大图 · 平面示意",
+      "alt": "合成平面示意大图",
+      "need": "放大阅读示意中不同色块。",
+      "approach": "本地图片可进入全屏。",
+      "value": "从完整画幅检查内容，不依赖网络。"
+    },
+    {
+      "label": "软件预览",
+      "asset": "demo-application-image",
+      "caption": "Chrome 实际运行截图 · P3.2 样本版",
+      "alt": "播放器实际窗口，页面显示示例排行榜",
+      "need": "展示真实运行界面及导航状态。",
+      "approach": "在真实播放器中截取示例排名页。",
+      "value": "区分真实界面和虚构排名数据。"
+    },
+    {
+      "label": "播放器录屏",
+      "asset": "demo-application-mp4",
+      "caption": "本机播放器录屏 · 切换示例榜单",
+      "need": "在页内展示软件操作过程。",
+      "approach": "原生控件支持播放、暂停和拖动进度。",
+      "value": "复现示例页的真实切换动作。"
+    },
+    {
+      "label": "不可用素材",
+      "asset": "demo-picture-missing",
+      "caption": "待补",
+      "need": "演示缺失文件时的状态。",
+      "approach": "根据清单给出文字反馈。",
+      "value": "不影响其它预览选项。"
+    }
+  ]
+}

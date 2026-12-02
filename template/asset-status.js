@@ -1,4 +1,4 @@
-document.querySelectorAll("[data-report-asset]").forEach(group => {
+function bindReportAssetStatus(group) {
     const media = group.querySelector("img, video, audio");
     const notice = group.querySelector("[data-report-status]");
     if (!media || !notice) return;
@@ -22,4 +22,6 @@ document.querySelectorAll("[data-report-asset]").forEach(group => {
         (media.currentSrc || media.hasAttribute("src") || media.hasAttribute("srcset")) && !media.naturalWidth)) {
         notice.hidden = false;
     }
-});
+}
+
+document.querySelectorAll("[data-report-asset]").forEach(bindReportAssetStatus);

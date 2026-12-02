@@ -1,0 +1,41 @@
+{
+  "useAssetManifest": true,
+  "files": [
+    {
+      "format": "PPTX",
+      "title": "页式方案样本",
+      "asset": "demo-sample-pptx",
+      "description": "一页可编辑的演示文件。",
+      "editability": "标题和对象可编辑"
+    },
+    {
+      "format": "DOCX",
+      "title": "文字交付样本",
+      "asset": "demo-sample-docx",
+      "description": "含标题和正文的本地文档。",
+      "editability": "段落可编辑"
+    },
+    {
+      "format": "XLSX",
+      "title": "数据成果样本",
+      "asset": "demo-sample-xlsx",
+      "description": "含记录、数值和缺失行。",
+      "editability": "单元格可编辑"
+    },
+    {
+      "format": "HTML",
+      "title": "网页成果样本",
+      "asset": "demo-sample-html",
+      "description": "独立、无外部依赖的页面。",
+      "editability": "源文件可编辑",
+      "inline": true
+    },
+    {
+      "format": "附件",
+      "title": "受限成果示意",
+      "asset": "demo-document-restricted",
+      "description": "无下载入口的受限状态。",
+      "editability": "待授权确认"
+    }
+  ]
+}

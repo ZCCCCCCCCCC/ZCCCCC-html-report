@@ -9,5 +9,9 @@
   {"group":"G06","title":"成熟度与版本","file":"成熟度与版本.html"},
   {"group":"G07","title":"提示词对比","file":"提示词对比.html"},
   {"group":"G07","title":"文件类型与成果","file":"文件类型与成果.html"},
-  {"group":"G07","title":"多案例与步骤","file":"多案例与步骤.html"}
+  {"group":"G07","title":"多案例与步骤","file":"多案例与步骤.html"},
+  {"group":"G08","title":"同视角图片对比","file":"同视角图片对比.html"},
+  {"group":"G08","title":"媒体与软件预览","file":"媒体与软件预览.html"},
+  {"group":"G08","title":"交付成果","file":"交付成果.html"},
+  {"group":"G08","title":"七项案例图库","file":"七项案例图库.html"}
 ]

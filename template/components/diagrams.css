@@ -30,7 +30,7 @@
 @keyframes wire-in { from {opacity:0} to {opacity:1} }
 .workflow-diagram .diagram-wires path:not(defs *) { fill:none; stroke:var(--chapter-color); stroke-width:5; }
 .workflow-diagram .diagram-wires path.feedback { stroke:var(--accent); stroke-dasharray:11 8; }
-.maturity-ladder { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:13px; margin-top:12px; }
+.maturity-ladder { display:grid; grid-template-columns:repeat(var(--stages,4),minmax(0,1fr)); align-items:end; gap:13px; margin-top:12px; }
 .maturity-step { height:var(--height); border-top:5px solid var(--chapter-color); }
 .maturity-step p,.version-node p { margin-top:8px; }
 .step-number { color:var(--chapter-color); font-size:28px; font-weight:900; }
