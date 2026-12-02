@@ -3,11 +3,23 @@ document.querySelectorAll("[data-report-asset]").forEach(group => {
     const notice = group.querySelector("[data-report-status]");
     if (!media || !notice) return;
 
-    const failed = () => { notice.hidden = false; };
-    const loaded = () => { notice.hidden = true; };
-    media.addEventListener("error", failed);
+    const failedSources = new Set();
+    const loaded = () => {
+        notice.hidden = true;
+        failedSources.clear();
+    };
+    media.addEventListener("error", event => {
+        if (event.target === media) {
+            notice.hidden = false;
+        } else if (event.target.tagName === "SOURCE") {
+            failedSources.add(event.target);
+            if (failedSources.size === media.querySelectorAll("source").length) notice.hidden = false;
+        }
+    }, true);
     media.addEventListener("load", loaded);
     media.addEventListener("loadeddata", loaded);
     if (media.error || (media instanceof HTMLImageElement && media.complete &&
-        media.getAttribute("src") && !media.naturalWidth)) failed();
+        (media.currentSrc || media.hasAttribute("src") || media.hasAttribute("srcset")) && !media.naturalWidth)) {
+        notice.hidden = false;
+    }
 });
