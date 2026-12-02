@@ -150,6 +150,10 @@ function preparePage(request) {
     if (request !== pending) return;
     const { frame, slide, token } = request;
     const doc = frame.contentDocument;
+    if (!doc && location.protocol !== "file:" && new URL(slide.href).origin === location.origin) {
+        failPage(request);
+        return;
+    }
     if (doc) {
         const entry = frame.contentWindow.performance.getEntriesByType("navigation")[0];
         if (entry?.responseStatus >= 400 || new URL(doc.URL).href !== slide.href) {
@@ -296,6 +300,7 @@ function toggleToolbar() {
     const hidden = controls.hidden;
     controls.hidden = !hidden;
     document.getElementById("hint").hidden = !hidden;
+    handleResize();
 }
 
 const globalActions = {
@@ -321,8 +326,14 @@ window.addEventListener("mousemove", event => {
 });
 
 function handleResize() {
-    const scale = Math.min(viewport.clientWidth / 1920, viewport.clientHeight / 1080);
+    const controls = document.getElementById("controls");
+    const height = viewport.clientHeight;
+    const reserved = controls.hidden ? 0 : controls.offsetHeight + 32;
+    const slideHeight = Math.min(viewport.clientWidth * 1080 / 1920, Math.max(0, height - reserved));
+    const scale = slideHeight / 1080;
+    const lift = Math.max(0, reserved - (height - slideHeight) / 2);
     viewport.style.setProperty("--ppt-scale", String(scale));
+    viewport.style.setProperty("--ppt-lift", lift + "px");
 }
 
 new ResizeObserver(handleResize).observe(viewport);
