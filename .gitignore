@@ -1,2 +1,5 @@
 .git/
 .claude/
+__pycache__/
+.playwright-cli/
+dist/

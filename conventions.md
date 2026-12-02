@@ -2,7 +2,7 @@
 
 ## 基本原则
 
-1. 每页一个独立 HTML，固定 **1920 × 1080 px** 画布
+1. 每页一个独立 HTML，默认固定 **1920 × 1080 px** 画布。长页在播放器中显式配置 `mode: "scroll"`
 2. 统一用 `<link>` 引用 CSS，不用 `@import`
 3. **图标用 SVG，不用 Emoji**
 4. CSS 变量命名统一：`--chapter-color` / `--chapter-dark` / `--accent`
@@ -331,3 +331,6 @@ C07 → 致谢
 - CSS：`../tailwind.css` `../fonts.css`
 - 媒体：`../media/{分类}/{文件名}`
 - 页面间链接：同目录相对路径
+- 保留原本的本地 Inter / Noto Sans SC 字体与字重。根仓库示例通过 `../template/` 引用公共文件，装配后为 `../`
+- 复杂交互页可声明 `bridge: true` 并引用 `../player-bridge.js`。在自定义控件容器上标记 `data-report-local-keys` 可保留其按键事件
+- 图表目录、数据看板和长文为长页参考。固定正文页仅摘取需要的图表或卡片

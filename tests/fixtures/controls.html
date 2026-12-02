@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>播放器交互回归夹具</title>
+    <link rel="stylesheet" href="../fonts.css">
+    <style>
+        body { margin: 56px; font: 26px/1.5 Inter, "Noto Sans SC", sans-serif; }
+        input, button, select { font: inherit; }
+        .rows { display: grid; gap: 18px; justify-items: start; }
+        #slider { width: 360px; }
+        #editor { min-width: 200px; border: 1px solid; }
+        .media { display: flex; align-items: flex-start; gap: 30px; }
+        figure { margin: 0; }
+        video { display: block; width: 500px; background: #172033; }
+        img { display: block; width: 200px; }
+        [data-report-status] { color: #9a3412; }
+    </style>
+    <script src="../player-bridge.js" defer></script>
+    <script src="../asset-status.js" defer></script>
+</head>
+<body>
+<h1>播放器交互回归夹具</h1>
+<div class="rows">
+    <label>输入框 <input id="name" autocomplete="off"></label>
+    <label>本地选择 <select id="select"><option>第一项</option><option>第二项</option></select></label>
+    <div role="tablist" aria-label="测试页签">
+        <button id="tab1" type="button" role="tab" aria-selected="true">页签一</button>
+        <button id="tab2" type="button" role="tab" aria-selected="false" tabindex="-1">页签二</button>
+    </div>
+    <output id="panel">页签一</output>
+    <label>测试滑块 <input type="range" id="slider" min="0" max="100" value="50"></label>
+    <div id="editor" contenteditable="true" aria-label="可编辑区域">编辑文本</div>
+    <div tabindex="0" id="custom-control" data-report-local-keys>保留局部快捷键</div>
+    <div class="media">
+        <figure data-report-asset="qa-webm">
+            <figcaption>WebM 回归样本</figcaption>
+            <video id="webm" src="../media/test.webm" controls muted preload="auto" playsinline></video>
+            <span data-report-status role="status" hidden>WebM 暂不可用</span>
+        </figure>
+        <figure data-report-asset="qa-mp4">
+            <figcaption>MP4 回归样本</figcaption>
+            <video id="mp4" src="../media/test.mp4" controls muted preload="auto" playsinline></video>
+            <span data-report-status role="status" hidden>MP4 暂不可用</span>
+        </figure>
+        <figure data-report-asset="qa-image">
+            <figcaption>本地测试图</figcaption>
+            <img id="preview" src="../media/preview.svg" alt="三色色条">
+            <span data-report-status role="status" hidden>图片暂不可用</span>
+        </figure>
+        <figure data-report-asset="qa-missing"><span role="status">待补测试素材</span></figure>
+    </div>
+</div>
+<script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function selectTab(tab) {
+        for (const button of tabs) {
+            button.setAttribute("aria-selected", String(button === tab));
+            button.tabIndex = button === tab ? 0 : -1;
+        }
+        document.getElementById("panel").textContent = tab.textContent;
+        tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", event => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                selectTab(tabs[1 - index]);
+            }
+        });
+    });
+</script>
+</body>
+</html>

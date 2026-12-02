@@ -4,6 +4,37 @@ HTML 汇报框架 — 替代 PPT 的专业演示方案。
 
 固定 1920×1080 画布，iframe 播放器壳 + 独立幻灯片页面，支持侧栏导航、键盘翻页、激光笔、10 种转场动效。
 
+## 运行原版示例
+
+从检出的仓库直接打开 `template/index.html`。九个示例都已接入。封面、目录、过渡、深浅内容和致谢采用固定画布，图表目录、数据看板及长文显式采用滚动模式。
+
+在一个新目录生成完整离线版。Python 3.10+ 仅用于装配和校验，打开成品只需要浏览器。
+
+```powershell
+python tools/stage-examples.py dist/demo
+python tools/check-assets.py dist/demo --public
+# 双击 dist/demo/index.html，或用浏览器打开该文件
+```
+
+在播放器空白处使用方向键、Space 和 Home/End 翻页。输入、按钮、页签、下拉、滑块及视频保留自己的按键。在长页内点击正文后，↑/↓、Space、PageUp/PageDown、Home/End 用于滚动；←/→用于演示翻页。演示首尾快捷键在播放器空白处有效。H 可以隐藏底部工具栏并释放留给工具栏的空间。
+
+新页面可沿用 `{ title, url }`，其默认模式为 `fixed`。需要长页时在配置中写 `mode: "scroll"`。在页面内通过 `<script src="../player-bridge.js" defer></script>` 加载页内协议并将该页配置为 `bridge: true`，可在 `file://` 下保留页内键盘导航、目录同步和加载确认。本机 HTTP 可为旧同源页直接绑定基础事件。旧文件页仍可使用父壳导航。配置以外的外部参考请在新窗口打开。
+
+目录链接填写真实 `href`，可用 `data-report-slide="C01-01"` 指向已配置页码。直接打开目录页面时使用原链接，播放器内用统一导航更新高亮和页码。
+
+## 资源检查与浏览器回归
+
+用 `assets/manifest.json` 记录本地媒体的 ID、路径、来源、版本、授权、可见性和状态。缺失或受限项写明占位说明。音视频、图像及海报文件需登记后才能通过离线包检查。运行 `tools/check-assets.py` 会验证本地引用、缺失文件、跨目录路径、外部依赖及公开包边界。整理发布资源时，可用 `--public-index` 导出公开字段，再用 `--public --forbidden-text-file <内部敏感来源清单>` 校验实际公开目录。公开包仅携带脱敏清单和允许公开的文件。
+
+需要运行时回退时，媒体容器使用 `data-report-asset`，加载 `../asset-status.js`，并在容器内用 `data-report-status` 标记隐藏的提示。解码或加载失败时提示会出现。
+
+```powershell
+python tools/qa-demo.py dist/qa-chrome --browser chrome
+python tools/qa-demo.py dist/qa-edge --browser msedge
+```
+
+QA 使用 Node.js、Playwright CLI 和相应的本机浏览器，自动在回环地址启动带媒体字节范围的测试服务。JSON 和浏览器 PNG 保存在输出目录，有失败时返回非零。可用 `--suite layout`、`--suite input`、`--suite transitions` 单跑模块。测试使用自行生成的 WebM/VP9、MP4/H.264 与 SVG 夹具。
+
 ## 安装
 
 ```bash
@@ -37,7 +68,7 @@ Copy-Item -Recurse "./ZCCCCC-html-report" "$env:USERPROFILE\.claude\skills\ZCCCC
 - **框架优先**：从零搭建，AI 逐一确认题目/章节/风格后生成
 - **内容优先**：已有 HTML 页面，AI 扫描后规范化套壳
 
-## 页面类型（8 种）
+## 页面类型（9 种）
 
 | 类型 | 用途 |
 |------|------|
@@ -48,6 +79,7 @@ Copy-Item -Recurse "./ZCCCCC-html-report" "$env:USERPROFILE\.claude\skills\ZCCCC
 | 内容页(深) | 战略/架构 |
 | 致谢 | 结束页 |
 | 数据看板 | 长卷信息图 |
+| 图表组件 | 可滚动目录，组件可复用于固定页 |
 | 长文滚轴报告 | 调研/专题报告 |
 
 ## 目录结构

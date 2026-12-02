@@ -74,7 +74,7 @@ Use when the user already has content pages (from other tools, manual writing, o
 
 ### Scaffold a new presentation (quick reference)
 
-1. Copy `template/` to a new project directory
+1. Copy `template/` to a new project directory, or run `python tools/stage-examples.py <new-folder>` for the full nine-page offline demo
 2. Customize `index.html` — edit the two marked sections:
    - `<!-- [CONFIG] -->` block: title, subtitle, chapter colors
    - `<!-- [STRUCTURE] -->` block: chapter and page definitions
@@ -163,7 +163,7 @@ Reference `examples/` for each type:
 
 ## Slide Authoring Rules
 
-**REQUIRED for every slide:**
+**Required for fixed slides (the default):**
 1. `.slide-container` at exactly 1920×1080
 2. `<link rel="stylesheet" href="../tailwind.css">` and `../fonts.css`
 3. Content page titles use 44px/900 with `border-left: 10px solid <chapter-color>`
@@ -176,6 +176,8 @@ Reference `examples/` for each type:
 - `--accent` — highlight/warning color (optional)
 
 For detailed conventions, see conventions.md.
+
+Use explicit `mode: "scroll"` for the chart catalog, dashboard or long report. Include `<script src="../player-bridge.js" defer></script>` and set `bridge: true` to enable slide-to-player interactions and availability checks in a direct `file://` presentation. Preserve native form and media keys.
 
 ## Player Shell Features
 
