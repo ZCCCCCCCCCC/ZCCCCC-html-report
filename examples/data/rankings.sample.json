@@ -1,0 +1,513 @@
+{
+  "sample": true,
+  "categories": [
+    {
+      "label": "综合能力",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [
+        {
+          "rank": 1,
+          "vendor": "极昼",
+          "model": "极昼 Atlas 1",
+          "configuration": "推理开启",
+          "score": 92,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "海湾",
+          "model": "海湾 North",
+          "configuration": "标准推理",
+          "score": 86,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "远峰",
+          "model": "远峰 Arc",
+          "configuration": "长上下文",
+          "score": 86,
+          "verified": false
+        },
+        {
+          "rank": 4,
+          "vendor": "曙光",
+          "model": "曙光 Core",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "domestic": [
+        {
+          "rank": 5,
+          "vendor": "蓝屿",
+          "model": "蓝屿枝叶",
+          "configuration": "本地基线",
+          "score": 72,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "综合协作"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    },
+    {
+      "label": "中文行文",
+      "benchmarks": [
+        {
+          "label": "中文理解",
+          "verified": false,
+          "scale": {
+            "min": 0,
+            "max": 100
+          },
+          "unit": "示例分",
+          "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+          "publishedAt": null,
+          "retrievedAt": null,
+          "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+          "international": [
+            {
+              "rank": 1,
+              "vendor": "极昼",
+              "model": "极昼 Atlas 2",
+              "configuration": "推理开启",
+              "score": 91,
+              "verified": false
+            },
+            {
+              "rank": 2,
+              "vendor": "海湾",
+              "model": "海湾 North",
+              "configuration": "标准推理",
+              "score": 85,
+              "verified": false
+            },
+            {
+              "rank": 2,
+              "vendor": "远峰",
+              "model": "远峰 Arc",
+              "configuration": "长上下文",
+              "score": 85,
+              "verified": false
+            },
+            {
+              "rank": 4,
+              "vendor": "曙光",
+              "model": "曙光 Core",
+              "configuration": "仅有名次",
+              "score": null,
+              "verified": false
+            }
+          ],
+          "domestic": [
+            {
+              "rank": 5,
+              "vendor": "蓝屿",
+              "model": "蓝屿枝叶",
+              "configuration": "本地基线",
+              "score": 71,
+              "verified": false
+            }
+          ],
+          "recommendations": [
+            {
+              "product": "云舟工具箱",
+              "use": "中文整理"
+            },
+            {
+              "product": "石桥轻量版",
+              "use": "本地整理"
+            }
+          ]
+        },
+        {
+          "label": "创意写作",
+          "verified": false,
+          "scale": {
+            "min": 0,
+            "max": 100
+          },
+          "unit": "示例分",
+          "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+          "publishedAt": null,
+          "retrievedAt": null,
+          "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+          "international": [
+            {
+              "rank": 1,
+              "vendor": "极昼",
+              "model": "极昼 Atlas 3",
+              "configuration": "推理开启",
+              "score": 90,
+              "verified": false
+            },
+            {
+              "rank": 2,
+              "vendor": "海湾",
+              "model": "海湾 North",
+              "configuration": "标准推理",
+              "score": 84,
+              "verified": false
+            },
+            {
+              "rank": 2,
+              "vendor": "远峰",
+              "model": "远峰 Arc",
+              "configuration": "长上下文",
+              "score": 84,
+              "verified": false
+            },
+            {
+              "rank": 4,
+              "vendor": "曙光",
+              "model": "曙光 Core",
+              "configuration": "仅有名次",
+              "score": null,
+              "verified": false
+            }
+          ],
+          "domestic": [
+            {
+              "rank": 5,
+              "vendor": "蓝屿",
+              "model": "蓝屿枝叶",
+              "configuration": "本地基线",
+              "score": 70,
+              "verified": false
+            }
+          ],
+          "recommendations": [
+            {
+              "product": "云舟工具箱",
+              "use": "检索比对"
+            },
+            {
+              "product": "石桥轻量版",
+              "use": "本地整理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "联网检索",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [
+        {
+          "rank": 1,
+          "vendor": "极昼",
+          "model": "极昼 Atlas 3",
+          "configuration": "推理开启",
+          "score": 90,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "海湾",
+          "model": "海湾 North",
+          "configuration": "标准推理",
+          "score": 84,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "远峰",
+          "model": "远峰 Arc",
+          "configuration": "长上下文",
+          "score": 84,
+          "verified": false
+        },
+        {
+          "rank": 4,
+          "vendor": "曙光",
+          "model": "曙光 Core",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "domestic": [
+        {
+          "rank": 5,
+          "vendor": "蓝屿",
+          "model": "蓝屿枝叶",
+          "configuration": "本地基线",
+          "score": 70,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "检索比对"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    },
+    {
+      "label": "文档分析",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [
+        {
+          "rank": 1,
+          "vendor": "极昼",
+          "model": "极昼 Atlas 4",
+          "configuration": "推理开启",
+          "score": 89,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "海湾",
+          "model": "海湾 North",
+          "configuration": "标准推理",
+          "score": 83,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "远峰",
+          "model": "远峰 Arc",
+          "configuration": "长上下文",
+          "score": 83,
+          "verified": false
+        },
+        {
+          "rank": 4,
+          "vendor": "曙光",
+          "model": "曙光 Core",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "domestic": [
+        {
+          "rank": 5,
+          "vendor": "蓝屿",
+          "model": "蓝屿枝叶",
+          "configuration": "本地基线",
+          "score": 69,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "资料提取"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    },
+    {
+      "label": "图像生成",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [
+        {
+          "rank": 1,
+          "vendor": "极昼",
+          "model": "极昼 Atlas 5",
+          "configuration": "推理开启",
+          "score": 88,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "海湾",
+          "model": "海湾 North",
+          "configuration": "标准推理",
+          "score": 82,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "远峰",
+          "model": "远峰 Arc",
+          "configuration": "长上下文",
+          "score": 82,
+          "verified": false
+        },
+        {
+          "rank": 4,
+          "vendor": "曙光",
+          "model": "曙光 Core",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "domestic": [
+        {
+          "rank": 5,
+          "vendor": "蓝屿",
+          "model": "蓝屿枝叶",
+          "configuration": "本地基线",
+          "score": 68,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "图像表达"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    },
+    {
+      "label": "图像编辑",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [],
+      "domestic": [
+        {
+          "rank": 7,
+          "vendor": "云舟",
+          "model": "云舟视觉",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "局部编辑"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    },
+    {
+      "label": "编程开发",
+      "verified": false,
+      "scale": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "示例分",
+      "method": "虚构统一测试题组，同一子榜沿用同一分数刻度。",
+      "publishedAt": null,
+      "retrievedAt": null,
+      "limits": "仅验证布局、排名与分数状态，无法用于真实选型。",
+      "international": [
+        {
+          "rank": 1,
+          "vendor": "极昼",
+          "model": "极昼 Atlas 7",
+          "configuration": "推理开启",
+          "score": 86,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "海湾",
+          "model": "海湾 North",
+          "configuration": "标准推理",
+          "score": 80,
+          "verified": false
+        },
+        {
+          "rank": 2,
+          "vendor": "远峰",
+          "model": "远峰 Arc",
+          "configuration": "长上下文",
+          "score": 80,
+          "verified": false
+        },
+        {
+          "rank": 4,
+          "vendor": "曙光",
+          "model": "曙光 Core",
+          "configuration": "仅有名次",
+          "score": null,
+          "verified": false
+        }
+      ],
+      "domestic": [
+        {
+          "rank": 5,
+          "vendor": "蓝屿",
+          "model": "蓝屿枝叶",
+          "configuration": "本地基线",
+          "score": 66,
+          "verified": false
+        }
+      ],
+      "recommendations": [
+        {
+          "product": "云舟工具箱",
+          "use": "代码检查"
+        },
+        {
+          "product": "石桥轻量版",
+          "use": "本地整理"
+        }
+      ]
+    }
+  ]
+}

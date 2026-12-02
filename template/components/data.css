@@ -1,0 +1,29 @@
+.benchmark-grid { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr); gap:20px; }
+.data-controls { display:flex; justify-content:flex-end; margin:-8px 0 10px; }
+.benchmark-grid .scale { margin:8px 0 12px; }
+.rank-list { display:grid; gap:9px; margin-top:10px; }
+.rank-row { display:grid; grid-template-columns:44px 38px minmax(0,1fr) 126px; align-items:center; gap:12px; padding:10px 12px; border-radius:11px; background:var(--soft); border:1px solid var(--line); }
+.rank-pos { font-variant-numeric:tabular-nums; font-size:24px; color:var(--chapter-color); }
+.rank-name { min-width:0; }
+.rank-name strong,.rank-name small { display:block; }
+.rank-score { text-align:right; font-size:20px; }
+.vendor { width:38px; height:38px; object-fit:contain; display:grid; place-items:center; background:var(--chapter-dark); border-radius:10px; color:white; }
+.rank-bar { height:10px; margin-top:6px; background:var(--line); border-radius:6px; overflow:hidden; }
+.rank-bar span { display:block; height:100%; background:linear-gradient(90deg,var(--chapter-dark),var(--chapter-color)); border-radius:6px; }
+.recommend-heading { margin-top:20px; }
+.scenario-list { margin-top:10px; display:grid; gap:6px; }
+.data-metadata { margin-top:14px; padding:12px 20px; font-size:22px; }
+.data-metadata p { margin-top:5px; }
+.cost-rules > p { margin:13px 0; }
+.rate-grid,.result-grid,.calculator-fields,.data-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0; }
+.calculator-fields label { display:grid; gap:6px; font-size:20px; }
+.calculator-fields input,.calculator-fields select { width:100%; padding:8px 12px; font-size:26px; border:1px solid var(--line); border-radius:9px; background:var(--soft); color:var(--ink); }
+.total,.data-kpis strong { font-size:40px; font-weight:900; font-variant-numeric:tabular-nums; color:var(--chapter-color); display:block; }
+.workbench { display:grid; grid-template-columns:minmax(0, .72fr) minmax(0, 1.36fr); gap:22px; }
+.work-steps { display:grid; gap:22px; margin:26px 0; }
+.work-steps li { display:flex; gap:16px; align-items:start; }
+.work-steps b { background:var(--chapter-dark); color:white; width:45px; height:45px; border-radius:10px; display:grid; place-items:center; flex:none; }
+.report-table table { width:100%; text-align:left; border-collapse:collapse; font-size:22px; }
+.report-table caption { text-align:left; font-size:25px; font-weight:760; padding:12px 0; }
+.report-table :is(th,td) { padding:14px 11px; border-bottom:1px solid var(--line); }
+.report-table thead { background:var(--soft); }

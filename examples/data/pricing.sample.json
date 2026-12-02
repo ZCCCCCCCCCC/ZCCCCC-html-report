@@ -1,0 +1,61 @@
+{
+  "sample": true,
+  "currency": "¥",
+  "unit": "每百万 Token，人民币示例费率",
+  "source": "合成费率，无商业来源",
+  "effectiveAt": "未设真实生效时间",
+  "defaults": {
+    "input": "10",
+    "output": "3",
+    "hit": "50",
+    "period": "peak"
+  },
+  "periods": [
+    {
+      "id": "peak",
+      "label": "高峰（示例）"
+    },
+    {
+      "id": "offpeak",
+      "label": "空闲（示例）"
+    },
+    {
+      "id": "missing",
+      "label": "未提供费率"
+    }
+  ],
+  "models": [
+    {
+      "name": "蓝屿轻量",
+      "use": "短文与摘要",
+      "rates": {
+        "peak": {
+          "hit": "0.20",
+          "miss": "2.00",
+          "output": "6.00"
+        },
+        "offpeak": {
+          "hit": "0.10",
+          "miss": "1.00",
+          "output": "3.00"
+        }
+      }
+    },
+    {
+      "name": "云舟深度",
+      "use": "长文与复杂整理",
+      "rates": {
+        "peak": {
+          "hit": "0.50",
+          "miss": "5.50",
+          "output": "16.00"
+        },
+        "offpeak": {
+          "hit": "0.25",
+          "miss": "2.75",
+          "output": "8.00"
+        }
+      }
+    }
+  ]
+}

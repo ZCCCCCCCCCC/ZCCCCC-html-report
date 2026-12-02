@@ -88,6 +88,84 @@ async (page) => {
             }
         });
     }
+    if (options.suite === "g05") {
+        await run("G05-ranking", "七方向与中文子榜、动画、同口径比较、并列及无分数", async () => {
+            await open("专项能力排行");
+            const group = slide.getByRole("tablist", {name:"评价方向"});
+            assert(await group.getByRole("tab").count() === 7, "Expected seven directions");
+            await slide.locator("[data-animating]").first().waitFor({state:"attached"});
+            await slide.locator("[data-animating]").first().waitFor({state:"detached"});
+            await image("ranking");
+            assert(await slide.getByText("未提供分数", {exact:true}).count() === 1, "Missing score must be rank-only");
+            assert(await slide.locator(".rank-row").count() === 5 && await slide.locator(".rank-bar").count() === 4, "Incomparable chart");
+            assert((await slide.locator(".rank-pos").allTextContents()).join() === "1,2,2,4,5", "Tie was lost");
+            const label = await active();
+            await group.getByRole("tab", {name:"综合能力"}).focus();
+            await page.keyboard.press("ArrowRight");
+            await slide.getByRole("tab", {name:"创意写作"}).click();
+            assert(await slide.getByRole("heading", {name:"榜单 · 创意写作"}).isVisible() && await active() === label,
+                "Nested tabs or iframe keyboard routing failed");
+            await slide.getByText("评价方法与数据来源").click();
+            await fits();
+            await image("ranking-method");
+            await group.getByRole("tab", {name:"图像编辑"}).click();
+            assert(await slide.getByText("暂无可展示分数或名次。").isVisible(), "Empty state is missing");
+            assert(await slide.locator(".rank-bar:visible").count() === 0, "Empty data drew a fake bar");
+            await image("ranking-missing");
+            await slide.getByRole("button", {name:"静态显示"}).click();
+            await group.getByRole("tab", {name:"编程开发"}).click();
+            assert(await slide.locator("[data-animating]:visible").count() === 0, "Static mode still animates");
+            return fits();
+        });
+        await run("G05-calculator", "默认、空闲、空值、负值、超范围、零用量及费率缺失", async () => {
+            await open("费用计算器");
+            const totals = () => slide.locator(".total").allTextContents();
+            assert((await totals()).join() === "¥29.00,¥78.00", "Formula result mismatch");
+            await image("calculator");
+            await slide.locator("#cost-period").selectOption("offpeak");
+            assert((await totals()).join() === "¥14.50,¥39.00", "Period price mismatch");
+            for (const invalid of ["","-1","1e999","1.0000001","1000001"]) {
+                await slide.locator("#cost-input").fill(invalid);
+                assert((await totals()).join() === "—,—", "Invalid input accepted: " + invalid);
+            }
+            await slide.locator("#cost-input").fill("1");
+            await slide.locator("#cost-hit").fill("101");
+            assert((await totals()).join() === "—,—", "Cache rate escaped its range");
+            await image("calculator-invalid");
+            await slide.locator("#cost-hit").fill("100");
+            await slide.locator("#cost-period").selectOption("missing");
+            assert((await totals()).join() === "费率缺失,费率缺失", "Missing rate was converted to zero");
+            await slide.locator("#cost-input").fill("0");
+            await slide.locator("#cost-output").fill("0");
+            assert((await totals()).join() === "¥0.00,¥0.00", "Zero quantity is not zero");
+            return fits();
+        });
+        await run("G05-workbench", "轻量三层、KPI、语义数据表与本地示例文件", async () => {
+            await open("数据工作台");
+            assert(await slide.locator(".work-steps li").count() === 3 &&
+                await slide.locator(".data-kpis strong").count() === 2 &&
+                await slide.locator("tbody tr").count() === 4, "Workbench data mismatch");
+            const awaiting = page.waitForEvent("download");
+            await slide.getByRole("link", {name:"下载示例 CSV"}).click();
+            const download = await awaiting;
+            assert(download.suggestedFilename().endsWith(".csv"), "CSV could not be downloaded");
+            await image("workbench");
+            return fits();
+        });
+        await run("G05-offline", "断网加载 JSON 装配快照与系统减动效", async () => {
+            await page.context().setOffline(true);
+            await page.emulateMedia({reducedMotion:"reduce"});
+            try {
+                await open("专项能力排行", true);
+                assert(await slide.getByText("92", {exact:true}).isVisible() &&
+                    await slide.locator("[data-animating]").count() === 0, "Offline static data failed");
+                return fits();
+            } finally {
+                await page.context().setOffline(false);
+                await page.emulateMedia({reducedMotion:null});
+            }
+        });
+    }
     await run("NET-" + options.suite, "无意外请求或脚本异常", () => {
         assert(!errors.length, errors.join("\n"));
         return {errors};
