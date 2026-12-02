@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZCCCCC HTML Report Asset Manifest",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "source", "version", "license", "visibility", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "kind": { "enum": ["font", "image", "video", "audio", "document", "other"] },
+          "path": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "license": { "type": "string", "minLength": 1 },
+          "visibility": { "enum": ["public", "internal"] },
+          "status": { "enum": ["available", "missing", "restricted"] },
+          "placeholder": { "type": "string", "minLength": 1 }
+        },
+        "if": { "properties": { "status": { "const": "available" } } },
+        "then": { "required": ["path"] },
+        "else": { "required": ["placeholder"], "not": { "required": ["path"] } }
+      }
+    }
+  }
+}

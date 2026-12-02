@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "inter-latin-reference",
+      "kind": "font",
+      "path": "fonts/inter_6.woff2",
+      "source": "https://github.com/google/fonts/tree/main/ofl/inter",
+      "version": "Bundled WOFF2 from 75f3c286",
+      "license": "OFL-1.1",
+      "visibility": "public",
+      "status": "available"
+    },
+    {
+      "id": "noto-sans-sc-reference",
+      "kind": "font",
+      "path": "fonts/noto_96.woff2",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
+      "version": "Bundled WOFF2 from 75f3c286",
+      "license": "OFL-1.1",
+      "visibility": "public",
+      "status": "available"
+    }
+  ]
+}
