@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>演示目录</title>
-    <link rel="stylesheet" href="../tailwind.css">
-    <link rel="stylesheet" href="../fonts.css">
+    <link rel="stylesheet" href="../template/tailwind.css">
+    <link rel="stylesheet" href="../template/fonts.css">
     <style>
         body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #060b1a; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
 
@@ -109,6 +109,8 @@
             to { transform: translateY(-1120px) scale(0.3); opacity: 0; }
         }
     </style>
+    <link rel="stylesheet" href="../template/page-behavior.css">
+    <script src="../template/player-bridge.js" defer></script>
 </head>
 <body>
 <div class="slide-container" id="container">
@@ -127,11 +129,11 @@
 
     <div class="grid">
         <!-- Chapter cards — link to transition pages -->
-        <a class="item" href="C01-01-过渡页1.html">
+        <a class="item" href="过渡页.html" data-report-slide="C01-01">
             <div class="num" style="background:linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 8px 28px rgba(37,99,235,0.3);">01</div>
             <div class="info"><div class="ch">第一章标题</div><div class="en">章节描述，简要说明本章内容要点。</div></div>
         </a>
-        <a class="item" href="C02-01-过渡页2.html">
+        <a class="item" href="内容页-深色.html" data-report-slide="C02-01">
             <div class="num" style="background:linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 8px 28px rgba(99,102,241,0.3);">02</div>
             <div class="info"><div class="ch">第二章标题</div><div class="en">章节描述，简要说明本章内容要点。</div></div>
         </a>

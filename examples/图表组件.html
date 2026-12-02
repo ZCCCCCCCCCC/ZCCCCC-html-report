@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>图表组件参考</title>
-    <link rel="stylesheet" href="../tailwind.css">
-    <link rel="stylesheet" href="../fonts.css">
+    <link rel="stylesheet" href="../template/tailwind.css">
+    <link rel="stylesheet" href="../template/fonts.css">
     <style>
         :root { --chapter-color: #3b82f6; --chapter-dark: #1e3a8a; }
         body { font-family: 'Inter', 'Noto Sans SC', sans-serif; background-color: #f1f5f9; margin: 0; }
-        .slide-container { width: 1920px; min-height: 1080px; margin: 0 auto; background: linear-gradient(135deg, #eff6ff, #dbeafe, #bfdbfe); padding: 40px 60px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
+        /* A scrollable component catalog. Individual charts can be copied into fixed slides. */
+        .slide-container { width: 100%; max-width: 1920px; min-height: 1080px; margin: 0 auto; background: linear-gradient(135deg, #eff6ff, #dbeafe, #bfdbfe); padding: 40px 60px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
         .ppt-title { font-size: 44px; font-weight: 900; color: #0f172a; border-left: 10px solid var(--chapter-color); padding-left: 24px; margin: 0; }
         .section-label { font-size: 28px; font-weight: 900; color: var(--chapter-dark); margin: 12px 0 0; }
 
@@ -60,6 +61,8 @@
         .tag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
         .tag.highlight { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
     </style>
+    <link rel="stylesheet" href="../template/page-behavior.css">
+    <script src="../template/player-bridge.js" defer></script>
 </head>
 <body>
 <div class="slide-container" id="container">

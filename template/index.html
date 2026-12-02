@@ -79,42 +79,48 @@
         .effect-selector option { background: #0f172a; color: #e2e8f0; }
 
         /* Transition effects */
-        #content-frame {
+        .slide-frame {
             position: absolute; top: 50%; left: 50%;
             width: 1920px; height: 1080px; border: none; background: white;
             transform: translate(-50%, -50%) scale(var(--ppt-scale, 1));
             transform-origin: center center;
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                filter 0.6s cubic-bezier(0.4, 0, 0.2, 1), clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        #content-frame.fx-blur {
-            opacity: 0; transform: translate(-50%, -50%) scale(0.96);
+        .slide-frame.staged-frame { visibility: hidden; pointer-events: none; }
+        .slide-frame:fullscreen { transform: none; transition: none; }
+        .slide-frame.fx-blur {
+            opacity: 0; transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) scale(0.96);
             filter: blur(25px) contrast(1.1) brightness(1.2);
         }
-        #content-frame.fx-slide { opacity: 0; transform: translate(-45%, -50%); }
-        #content-frame.fx-glitch {
+        .slide-frame.fx-slide { opacity: 0; transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) translateX(5%); }
+        .slide-frame.fx-glitch {
             animation: fx-glitch-anim 0.3s steps(2) infinite;
             filter: hue-rotate(90deg) brightness(1.5); opacity: 0.4;
         }
         @keyframes fx-glitch-anim {
-            0% { transform: translate(-50%, -50%) skew(0deg); }
-            50% { transform: translate(-52%, -48%) skew(10deg); }
+            0% { transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) skew(0deg); }
+            50% { transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) translate(-2%, 2%) skew(10deg); }
         }
-        #content-frame.fx-zoom { opacity: 0; transform: translate(-50%, -50%) scale(1.1); filter: brightness(2); }
-        #content-frame.fx-rotate { opacity: 0; transform: translate(-50%, -50%) rotateY(90deg); transform-style: preserve-3d; }
-        #content-frame.fx-wipe { clip-path: polygon(0 0, 0 0, 0 0); }
-        #content-frame.fx-dissolve { opacity: 0; filter: contrast(2) saturate(0) blur(5px); transform: translate(-50%, -50%) scale(1.05); }
+        .slide-frame.fx-zoom { opacity: 0; transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) scale(1.1); filter: brightness(2); }
+        .slide-frame.fx-rotate { opacity: 0; transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) rotateY(90deg); transform-style: preserve-3d; }
+        .slide-frame.wipe-transition { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        .slide-frame.fx-wipe { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+        .slide-frame.fx-dissolve { opacity: 0; filter: contrast(2) saturate(0) blur(5px); transform: translate(-50%, -50%) scale(var(--ppt-scale, 1)) scale(1.05); }
         .matrix-overlay {
             position: absolute; inset: 0; background: #10b981; z-index: 199;
-            transform: translateY(-100%); transition: transform 0.4s ease-in; display: none;
+            transform: translateY(-100%); transition: transform 0.4s ease-in; display: none; pointer-events: none;
         }
-        .matrix-overlay.active { display: block; transform: translateY(100%); }
-        #content-frame.fx-matrix { filter: grayscale(1) brightness(0.5); }
+        .matrix-overlay.active { display: block; }
+        .matrix-overlay.leaving { transform: translateY(100%); }
+        .slide-frame.fx-matrix { filter: grayscale(1) brightness(0.5); }
 
         .chapter-title {
             font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
             padding: 14px 12px 6px; margin-bottom: 2px;
             display: flex; align-items: center; gap: 8px;
             cursor: pointer; user-select: none; transition: color 0.3s;
+            width: 100%; text-align: left;
         }
         .chapter-dot {
             width: 6px; height: 6px; border-radius: 50%;
@@ -135,7 +141,10 @@
             font-size: 13px; color: #94a3b8; cursor: pointer;
             transition: all 0.25s; display: flex; align-items: center;
             gap: 10px; margin-bottom: 1px; position: relative;
+            width: 100%; text-align: left;
         }
+        .chapter-title:focus-visible, .page-item:focus-visible, .effect-selector:focus-visible,
+        .toggle-all-btn:focus-visible, .ctrl-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }
         .page-item:hover { background: rgba(255, 255, 255, 0.04); color: #e2e8f0; }
         .page-item.active { background: rgba(255, 255, 255, 0.06); color: #ffffff; font-weight: 600; }
         .page-item.active::before {
@@ -207,6 +216,17 @@
             pointer-events: none; z-index: 90; white-space: nowrap;
             line-height: 1.6; border: 1px solid rgba(255, 255, 255, 0.06);
         }
+        #controls[hidden], #hint[hidden] { display: none; }
+        .player-status {
+            position: absolute; z-index: 101; top: 20px; left: 50%; transform: translateX(-50%);
+            max-width: 90%; padding: 8px 18px; border-radius: 12px; color: #fef3c7;
+            background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(251, 191, 36, 0.4);
+            font-size: 14px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .slide-frame, .sidebar, .chapter-content, .controls, .shutter-panel, .matrix-overlay { transition: none; }
+            .shutter-beam, .slide-frame.fx-glitch { animation: none; }
+        }
 
         /* Shutter effect */
         .shutter-overlay { position: absolute; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; display: none; }
@@ -248,7 +268,7 @@
             <!-- [/CONFIG] -->
         </div>
         <div class="nav-controls">
-            <select class="effect-selector" id="effect-selector" onchange="saveEffect(this.value)">
+            <select class="effect-selector" id="effect-selector" aria-label="页面转场效果" onchange="saveEffect(this.value)">
                 <option value="blur" selected>2. 空间模糊 (推荐)</option>
                 <option value="none">1. 无动效</option>
                 <option value="shutter">3. 赛博快门</option>
@@ -267,20 +287,21 @@
                 <span>全部折叠</span>
             </button>
         </div>
-        <nav class="nav-content" id="nav-content"></nav>
+        <nav class="nav-content" id="nav-content" aria-label="章节与页面"></nav>
     </aside>
-    <main class="viewport" id="viewport">
-        <iframe id="content-frame" src="about:blank" title="幻灯片内容"></iframe>
+    <main class="viewport" id="viewport" tabindex="-1">
+        <iframe class="slide-frame staged-frame" id="content-frame" src="about:blank" title="幻灯片内容" tabindex="-1" aria-hidden="true"></iframe>
+        <div class="player-status" id="player-status" role="status" hidden></div>
         <div class="laser-overlay" id="laser-overlay"></div>
         <div class="controls" id="controls">
-            <button class="ctrl-btn" onclick="toggleSidebar()" title="侧栏 (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button class="ctrl-btn" onclick="toggleSidebar()" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="侧栏 (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h4M15 3h4a2 2 0 002 2v14a2 2 0 00-2 2h-4" />
             </svg></button>
             <div class="ctrl-divider"></div>
             <button class="ctrl-btn" onclick="prevPage()" title="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M15 18l-6-6 6-6" />
             </svg></button>
-            <div class="progress-info"><span class="cur" id="current-index">01</span><span class="sep">/</span><span id="total-count">00</span></div>
+            <div class="progress-info" aria-live="polite"><span class="cur" id="current-index">–</span><span class="sep">/</span><span id="total-count">00</span></div>
             <button class="ctrl-btn" onclick="nextPage()" title="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 18l6-6-6-6" />
             </svg></button>
@@ -288,7 +309,7 @@
             <button class="ctrl-btn" onclick="toggleFullScreen()" title="全屏 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" />
             </svg></button>
-            <button class="ctrl-btn" onclick="toggleLaser()" id="laser-btn" title="激光笔 (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button class="ctrl-btn" onclick="toggleLaser()" id="laser-btn" title="激光笔 (L)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="3" />
                     <path d="M12 2v2m0 16v2M2 12h2m16 0h2" />
             </svg></button>
@@ -322,180 +343,34 @@
         var structure = [
             {
                 chapter: "前言与目录", prefix: "C00", pages: [
-                    { title: "汇报封面", url: "pages/C00-01-封面.html" },
-                    { title: "内容目录", url: "pages/C00-02-目录.html" }
+                    { title: "汇报封面", url: "../examples/封面.html", bridge: true },
+                    { title: "内容目录", url: "../examples/目录.html", bridge: true }
                 ]
             },
             {
                 chapter: "第一章：章节名称", prefix: "C01", pages: [
-                    { title: "过渡：章节名称", url: "pages/C01-01-过渡页1.html" },
-                    { title: "内容页示例", url: "pages/C01-02-内容页.html" }
+                    { title: "过渡：章节名称", url: "../examples/过渡页.html", bridge: true },
+                    { title: "内容页示例", url: "../examples/内容页-浅色.html", bridge: true }
+                ]
+            },
+            {
+                chapter: "第二章：内容示例", prefix: "C02", pages: [
+                    { title: "深色内容页", url: "../examples/内容页-深色.html", bridge: true },
+                    { title: "图表组件目录", url: "../examples/图表组件.html", mode: "scroll", bridge: true },
+                    { title: "数据看板", url: "../examples/数据看板.html", mode: "scroll", bridge: true },
+                    { title: "长文滚轴报告", url: "../examples/长文滚轴报告.html", mode: "scroll", bridge: true }
                 ]
             },
             {
                 chapter: "致谢", prefix: "C07", pages: [
-                    { title: "致谢页", url: "pages/C07-01-谢谢.html" }
+                    { title: "致谢页", url: "../examples/致谢.html", bridge: true }
                 ]
             }
         ];
         // [/STRUCTURE]
 
-        var flatPages = [], currentIndex = 0, isLaserActive = !1;
-
-        function initNav() {
-            var lastFx = localStorage.getItem("ppt_fx");
-            if(lastFx) document.getElementById("effect-selector").value = lastFx;
-            var nav = document.getElementById("nav-content");
-            nav.innerHTML = "", flatPages = [];
-            var gi = 0;
-            structure.forEach(function (chap) {
-                var color = chapterColors[chap.prefix] || "#94a3b8",
-                    group = document.createElement("div");
-                group.className = "chapter-group";
-
-                var ct = document.createElement("div");
-                ct.className = "chapter-title",
-                ct.innerHTML = '<span class="chapter-dot" style="background:' + color + ";box-shadow:0 0 6px " + color + ';"></span>' +
-                               chap.chapter +
-                               '<svg class="chapter-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>',
-                ct.style.color = color,
-                ct.onclick = function() { group.classList.toggle("collapsed"); };
-                group.appendChild(ct);
-
-                var contentArea = document.createElement("div");
-                contentArea.className = "chapter-content";
-
-                chap.pages.forEach(function (page, pi) {
-                    var item = document.createElement("div");
-                    item.className = "page-item";
-                    var label = page.label || (chap.prefix + "-" + String(pi + 1).padStart(2, "0"));
-                    item.style.setProperty("--item-color", color);
-                    var idx = gi;
-                    item.innerHTML = '<span class="page-index">' + label + "</span><span>" + page.title + "</span>",
-                    item.onclick = function (e) { e.stopPropagation(); loadPage(idx); },
-                    contentArea.appendChild(item),
-                    flatPages.push({ title: page.title, url: page.url, label: label, color: color }),
-                    gi++
-                });
-                group.appendChild(contentArea);
-                nav.appendChild(group)
-            });
-            document.getElementById("total-count").textContent = String(flatPages.length);
-            var last = sessionStorage.getItem("ppt_last_idx");
-            loadPage(last ? parseInt(last) : 0)
-        }
-
-        function loadPage(e) {
-            if (e < 0 || e >= flatPages.length) return;
-            currentIndex = e;
-            var t = document.getElementById("content-frame");
-            var fx = document.getElementById("effect-selector").value;
-
-            if (fx === "shutter") {
-                var s = document.getElementById("shutter");
-                s.style.display = "block";
-                setTimeout(function() { s.classList.add("closed") }, 10);
-            } else if (fx === "matrix") {
-                var m = document.getElementById("matrix");
-                m.style.display = "block";
-                setTimeout(function() { m.classList.add("active") }, 10);
-                t.classList.add("fx-matrix");
-            } else if (fx !== "none") {
-                t.classList.add("fx-" + fx);
-            }
-
-            setTimeout(function() {
-                t.src = flatPages[e].url;
-            }, (fx === "shutter" || fx === "matrix") ? 400 : 80);
-
-            document.getElementById("current-index").textContent = flatPages[e].label;
-            var n = document.querySelectorAll(".page-item");
-            n.forEach(function (t, r) {
-                t.classList.toggle("active", r === e),
-                r === e && t.scrollIntoView({ behavior: "smooth", block: "nearest" })
-            });
-            sessionStorage.setItem("ppt_last_idx", e);
-        }
-
-        document.getElementById("content-frame").addEventListener("load", function () {
-            var fx = document.getElementById("effect-selector").value;
-            var t = this;
-            if (fx === "shutter") {
-                var s = document.getElementById("shutter");
-                s.classList.remove("closed");
-                setTimeout(function() { if(!s.classList.contains("closed")) s.style.display = "none"; }, 500);
-            } else if (fx === "matrix") {
-                var m = document.getElementById("matrix");
-                m.classList.remove("active");
-                setTimeout(function() { m.style.display = "none"; t.classList.remove("fx-matrix"); }, 400);
-            } else {
-                t.classList.remove("fx-blur", "fx-slide", "fx-glitch", "fx-zoom", "fx-rotate", "fx-wipe", "fx-dissolve");
-            }
-            this.blur(); window.focus();
-        });
-
-        function saveEffect(v) { localStorage.setItem("ppt_fx", v); }
-
-        function nextPage() { currentIndex < flatPages.length - 1 && loadPage(currentIndex + 1) }
-        function prevPage() { currentIndex > 0 && loadPage(currentIndex - 1) }
-
-        function toggleAllChapters() {
-            var groups = document.querySelectorAll(".chapter-group");
-            var btn = document.getElementById("toggle-all-btn");
-            var isAnyExpanded = false;
-            groups.forEach(function(g) { if(!g.classList.contains("collapsed")) isAnyExpanded = true; });
-            groups.forEach(function(g) {
-                if(isAnyExpanded) g.classList.add("collapsed");
-                else g.classList.remove("collapsed");
-            });
-            btn.querySelector("span").textContent = isAnyExpanded ? "全部展开" : "全部折叠";
-            btn.querySelector("svg").style.transform = isAnyExpanded ? "rotate(180deg)" : "rotate(0deg)";
-        }
-
-        function toggleSidebar() { document.getElementById("sidebar").classList.toggle("collapsed"); setTimeout(handleResize, 400) }
-        function toggleFullScreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen() }
-        function toggleLaser() {
-            isLaserActive = !isLaserActive;
-            var e = document.getElementById("laser"), t = document.getElementById("laser-btn"), n = document.getElementById("laser-overlay");
-            e.style.display = isLaserActive ? "block" : "none";
-            n.classList.toggle("active", isLaserActive);
-            t.style.color = isLaserActive ? "#ef4444" : "";
-        }
-
-        window.addEventListener("keydown", function (e) {
-            if ("INPUT" !== e.target.tagName && "TEXTAREA" !== e.target.tagName && !e.target.isContentEditable) {
-                if ("ArrowRight" === e.key || "ArrowDown" === e.key || " " === e.key) { e.preventDefault(); nextPage() }
-                if ("ArrowLeft" === e.key || "ArrowUp" === e.key) { e.preventDefault(); prevPage() }
-                if ("Home" === e.key) { e.preventDefault(); loadPage(0) }
-                if ("End" === e.key) { e.preventDefault(); loadPage(flatPages.length - 1) }
-                if ("b" === e.key || "B" === e.key) toggleSidebar();
-                if ("l" === e.key || "L" === e.key) toggleLaser();
-                if ("f" === e.key || "F" === e.key) toggleFullScreen();
-                if ("h" === e.key || "H" === e.key) {
-                    var t = document.getElementById("controls"), n = document.getElementById("hint"), r = "none" === t.style.display;
-                    t.style.display = r ? "flex" : "none"; n.style.display = r ? "block" : "none";
-                }
-            }
-        });
-
-        window.addEventListener("mousemove", function (e) {
-            if (isLaserActive) { var t = document.getElementById("laser"); t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px" }
-        }, !0);
-
-        var _resizeTimer;
-        function handleResize() {
-            clearTimeout(_resizeTimer);
-            _resizeTimer = setTimeout(function () {
-                var e = document.getElementById("viewport"), t = Math.min(e.clientWidth / 1920, e.clientHeight / 1080);
-                document.getElementById("content-frame").style.setProperty("--ppt-scale", t)
-            }, 100)
-        }
-
-        window.addEventListener("blur", function () {
-            setTimeout(function () { document.activeElement && "IFRAME" === document.activeElement.tagName && window.focus() }, 0)
-        });
-        window.addEventListener("resize", handleResize);
-        window.onload = function () { initNav(); handleResize() };
     </script>
+    <script src="player-bridge.js"></script>
+    <script src="player.js"></script>
 </body>
 </html>
