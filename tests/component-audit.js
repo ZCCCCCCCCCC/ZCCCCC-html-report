@@ -224,6 +224,71 @@ async (page) => {
             } finally { await page.emulateMedia({reducedMotion:null}); }
         });
     }
+    if (options.suite === "g07") {
+        await run("G07-prompt", "五要素、高亮及过程和成果联动", async () => {
+            await open("提示词对比");
+            assert(await slide.locator(".prompt-factors article").count() === 5, "Five requirements lost");
+            await image("prompt-simple");
+            const activePage = await active();
+            await slide.getByRole("tab", {name:"简单提问"}).focus();
+            await page.keyboard.press("ArrowRight");
+            assert(await slide.locator("blockquote mark").count() === 2 && await slide.getByText("提出章节框架并按反馈更新").isVisible()
+                && (await slide.locator(".prompt-evidence").textContent()).includes("待确认事项") && await active() === activePage,
+                "Updated highlights, process, result and parent index must agree");
+            await image("prompt-complete");
+            return fits();
+        });
+        await run("G07-documents", "六类文件，每类四项动作与输入输出", async () => {
+            await open("文件类型与成果");
+            assert(await slide.getByRole("tab").count() === 6, "Six file formats expected");
+            for (const title of ["Word","Excel","PDF","图片","PPT","工程文件"]) {
+                await slide.getByRole("tab", {name:title,exact:true}).click();
+                assert(await slide.locator(".numbered-list li").count() === 4 &&
+                    await slide.getByRole("heading", {name:"输入资料"}).isVisible() &&
+                    await slide.getByRole("heading", {name:"输出成果"}).isVisible(), "File mapping missing: " + title);
+                await fits();
+            }
+            await image("document-engineering");
+            return fits();
+        });
+        await run("G07-storyboard", "四案例六阶段、快速切换、触摸及防溢出", async () => {
+            await open("多案例与步骤");
+            const cases = slide.getByRole("tablist", {name:"案例",exact:true});
+            const steps = slide.getByRole("tablist", {name:"阶段",exact:true});
+            assert(await cases.getByRole("tab").count() === 4, "Four case families expected");
+            for (const option of await cases.getByRole("tab").all()) {
+                await option.click();
+                assert(await steps.getByRole("tab").count() === 6, "Six stage tabs expected");
+                for (const stage of await steps.getByRole("tab").all()) {
+                    await stage.click();
+                    assert(await slide.locator(".case-stage dd").count() === 3, "Incomplete stage content");
+                    await fits();
+                }
+            }
+            assert((await slide.locator(".case-stage").textContent()).includes("原始出处索引"), "Wrong result for last case");
+            await image("storyboard");
+            const target = cases.getByRole("tab", {name:"提取与提炼"});
+            const box = await target.boundingBox();
+            const position = {x:box.x + box.width/2,y:box.y + box.height/2};
+            const cdp = await page.context().newCDPSession(page);
+            try {
+                await cdp.send("Emulation.setTouchEmulationEnabled", {enabled:true,maxTouchPoints:1});
+                await cdp.send("Input.dispatchTouchEvent", {type:"touchStart",touchPoints:[position]});
+                await cdp.send("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
+                await page.waitForTimeout(150);
+                assert(await target.getAttribute("aria-selected") === "true" &&
+                    await steps.getByRole("tab", {name:"原始输入"}).getAttribute("aria-selected") === "true",
+                    "Touch switching did not reset the stage");
+            } finally {
+                await cdp.send("Emulation.setTouchEmulationEnabled", {enabled:false});
+                await cdp.detach();
+            }
+            await page.setViewportSize({width:1280,height:720});
+            await page.waitForTimeout(450);
+            await image("storyboard-1280");
+            return fits();
+        });
+    }
     await run("NET-" + options.suite, "无意外请求或脚本异常", () => {
         assert(!errors.length, errors.join("\n"));
         return {errors};

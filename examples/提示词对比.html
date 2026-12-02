@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>提示词对比</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/cases.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/tabs.js"></script><script defer src="../template/components/cases.js"></script>
+</head><body class="report-page" data-theme="dark" style="--chapter-color:#6ee7b7;--chapter-dark:#065f46"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">提示词对比</h1><p class="sample-note">示例 · 教学构造</p></header>
+<section data-component="prompt"><div data-view></div><script type="application/json">
+{
+  "factors": [
+    {
+      "title": "任务",
+      "detail": "做什么"
+    },
+    {
+      "title": "背景",
+      "detail": "为什么做"
+    },
+    {
+      "title": "依据",
+      "detail": "根据什么"
+    },
+    {
+      "title": "约束",
+      "detail": "注意什么"
+    },
+    {
+      "title": "成果",
+      "detail": "交付什么"
+    }
+  ],
+  "options": [
+    {
+      "label": "简单提问",
+      "parts": [
+        {
+          "text": "帮我写一份"
+        },
+        {
+          "text": "设计方案汇报",
+          "highlight": true
+        },
+        {
+          "text": "。"
+        }
+      ],
+      "process": [
+        "识别交付形式",
+        "依据常见结构生成框架"
+      ],
+      "result": "示意提纲：项目概况、设计原则、方案结构、后续建议。"
+    },
+    {
+      "label": "完整任务描述",
+      "parts": [
+        {
+          "text": "在样例项目的初步设计阶段，依据"
+        },
+        {
+          "text": "已授权的脱敏设计资料",
+          "highlight": true
+        },
+        {
+          "text": "，整理面向评审人员的方案汇报。重点比较两个候选方案。"
+        },
+        {
+          "text": "缺失参数明确标记，方案结论由人工复核。",
+          "highlight": true
+        },
+        {
+          "text": "先提交大纲，再形成分章内容。"
+        }
+      ],
+      "process": [
+        "读取资料并确认背景",
+        "提取已知参数和原始结论",
+        "提出章节框架并按反馈更新"
+      ],
+      "result": "示意输出：建设必要性、现状与制约、候选方案及比选、交通组织、待确认事项。"
+    }
+  ],
+  "note": "示例输出为教学构造，实际成果需追溯原始材料和人工确认。"
+}
+</script></section>
+</main></body></html>

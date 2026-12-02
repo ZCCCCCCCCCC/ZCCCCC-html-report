@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>多案例与步骤</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/cases.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/tabs.js"></script><script defer src="../template/components/cases.js"></script>
+</head><body class="report-page" data-theme="light" style="--chapter-color:#059669;--chapter-dark:#065f46"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">多案例与步骤</h1><p class="sample-note">示例 · 教学构造</p></header>
+<section data-component="cases"><div data-view></div><script type="application/json">
+{
+  "cases": [
+    {
+      "label": "从零编制",
+      "input": "虚构任务通知、反馈摘录、角色和时间要求",
+      "task": "编制带责任分工与审阅节点的工作方案",
+      "result": "工作方案、任务计划、待确认清单",
+      "steps": [
+        {
+          "label": "原始输入",
+          "input": "虚构任务通知",
+          "action": "登记来源与使用范围",
+          "result": "资料清单"
+        },
+        {
+          "label": "信息提取",
+          "input": "角色和日期",
+          "action": "提取任务、责任人和截止点",
+          "result": "任务字段表"
+        },
+        {
+          "label": "补充上下文",
+          "input": "团队情况与可用资源",
+          "action": "确认已有能力与限制",
+          "result": "上下文摘要"
+        },
+        {
+          "label": "讨论与策划",
+          "input": "任务字段与上下文",
+          "action": "为任务拆分阶段与审批点",
+          "result": "可执行方案框架"
+        },
+        {
+          "label": "反馈与修订",
+          "input": "审阅意见",
+          "action": "合并调整并保留差异",
+          "result": "审阅稿与反馈表"
+        },
+        {
+          "label": "生成成果",
+          "input": "经确认的工作方案框架",
+          "action": "整理正式格式并核对待确认事项",
+          "result": "工作方案与任务计划"
+        }
+      ]
+    },
+    {
+      "label": "提取与提炼",
+      "input": "虚构会议纪要和附件索引",
+      "task": "把议题转成可执行清单",
+      "result": "责任分工和行动项",
+      "steps": [
+        {
+          "label": "原始输入",
+          "input": "会议摘录",
+          "action": "登记发言人与文件版本",
+          "result": "来源索引"
+        },
+        {
+          "label": "信息提取",
+          "input": "会议议题",
+          "action": "定位决议与非决议意见",
+          "result": "议题表"
+        },
+        {
+          "label": "补充上下文",
+          "input": "参会角色",
+          "action": "添加部门与权限",
+          "result": "角色清单"
+        },
+        {
+          "label": "讨论与策划",
+          "input": "待办草稿",
+          "action": "安排优先级与时限",
+          "result": "待办表"
+        },
+        {
+          "label": "反馈与修订",
+          "input": "责任人反馈",
+          "action": "核查责任和期限",
+          "result": "修订行动项"
+        },
+        {
+          "label": "生成成果",
+          "input": "确认后的行动项",
+          "action": "导出并标注未决问题",
+          "result": "会议行动清单"
+        }
+      ]
+    },
+    {
+      "label": "修改与完善",
+      "input": "虚构设计说明和审阅建议",
+      "task": "改进表达并守住专业结论边界",
+      "result": "修订稿与变更说明",
+      "steps": [
+        {
+          "label": "原始输入",
+          "input": "原稿与修改记录",
+          "action": "确认版本号",
+          "result": "版本记录"
+        },
+        {
+          "label": "信息提取",
+          "input": "审阅批注",
+          "action": "区分语言与专业判断",
+          "result": "修改清单"
+        },
+        {
+          "label": "补充上下文",
+          "input": "适用条款",
+          "action": "标注可改及不可改内容",
+          "result": "范围记录"
+        },
+        {
+          "label": "讨论与策划",
+          "input": "修改清单",
+          "action": "提出重排与表述优化方案",
+          "result": "编辑方案"
+        },
+        {
+          "label": "反馈与修订",
+          "input": "专业负责人意见",
+          "action": "复核结论与原稿一致",
+          "result": "修订稿"
+        },
+        {
+          "label": "生成成果",
+          "input": "认可的修订稿",
+          "action": "形成交付与对照说明",
+          "result": "修订稿与差异清单"
+        }
+      ]
+    },
+    {
+      "label": "整合与重构（长名称边界示例）",
+      "input": "虚构备忘录、不同格式的摘录和冲突说明",
+      "task": "建立专题汇报结构，并明确多个来源中的待核对项",
+      "result": "专题汇报提纲、来源索引和需要判断的事项",
+      "steps": [
+        {
+          "label": "原始输入",
+          "input": "多来源摘录",
+          "action": "登记来源、版本、受控范围",
+          "result": "原始资料索引"
+        },
+        {
+          "label": "信息提取",
+          "input": "可用内容",
+          "action": "提出可比、不可比和空缺信息",
+          "result": "提取表"
+        },
+        {
+          "label": "补充上下文",
+          "input": "交付边界与受众",
+          "action": "确定术语和版面限制",
+          "result": "统一口径"
+        },
+        {
+          "label": "讨论与策划",
+          "input": "来源索引及非同口径记录",
+          "action": "逐一核对适用条件，遇源材料冲突先保留分歧",
+          "result": "框架及冲突摘要"
+        },
+        {
+          "label": "反馈与修订",
+          "input": "评审记录",
+          "action": "更新章节结构并标注未核对字段",
+          "result": "版本差异说明"
+        },
+        {
+          "label": "生成成果",
+          "input": "确认的章节结构",
+          "action": "形成专题大纲并放入可回查的索引",
+          "result": "专题提纲与原始出处索引"
+        }
+      ]
+    }
+  ],
+  "note": "四类均为虚构样本。切换案例后，步骤从原始输入重新开始。"
+}
+</script></section>
+</main></body></html>
