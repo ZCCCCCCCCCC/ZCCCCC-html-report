@@ -2,5 +2,9 @@
   {"group":"G04","title":"品牌生态与工具组合","file":"卡片与工具选型.html"},
   {"group":"G05","title":"专项能力排行","file":"榜单与费用.html"},
   {"group":"G05","title":"费用计算器","file":"费用计算器.html"},
-  {"group":"G05","title":"数据工作台","file":"数据成果.html"}
+  {"group":"G05","title":"数据工作台","file":"数据成果.html"},
+  {"group":"G06","title":"生产路径架构","file":"生产路径架构.html"},
+  {"group":"G06","title":"上下文关系图","file":"上下文关系图.html"},
+  {"group":"G06","title":"流程与反馈","file":"流程与反馈.html"},
+  {"group":"G06","title":"成熟度与版本","file":"成熟度与版本.html"}
 ]

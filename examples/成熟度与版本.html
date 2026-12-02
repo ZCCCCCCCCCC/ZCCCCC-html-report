@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>成熟度与版本</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/diagrams.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/diagrams.js"></script>
+</head><body class="report-page" data-theme="light" style="--chapter-color:#6366f1;--chapter-dark:#4338ca"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">成熟度与版本</h1><p class="sample-note">示例 · 结构与情景仅用于演示</p></header>
+<section data-component="maturity"><div data-view></div><script type="application/json">
+{
+  "stages": [
+    {
+      "title": "单次应用",
+      "detail": "解决当前任务并形成一次成果。"
+    },
+    {
+      "title": "业务工作流",
+      "detail": "将成熟做法固化为可重复步骤。"
+    },
+    {
+      "title": "专业小工具",
+      "detail": "把明确且重复的操作自动化。"
+    },
+    {
+      "title": "专业工作台",
+      "detail": "集成多种数据、工具及业务流程。"
+    }
+  ],
+  "versions": [
+    {
+      "id": "v0.1",
+      "title": "需求与规则",
+      "detail": "记录人工确认的规则。"
+    },
+    {
+      "id": "v0.2",
+      "title": "原型",
+      "detail": "在小样本验证交互。"
+    },
+    {
+      "id": "v0.3",
+      "title": "验证版本",
+      "detail": "检查输出并记录可回退点。"
+    },
+    {
+      "id": "v0.4",
+      "title": "发布候选",
+      "detail": "验收后才能部署。"
+    }
+  ],
+  "rollback": "回退路径　v0.4 → v0.3　发布候选发现问题时，恢复最近的已验证版本并保留记录。",
+  "note": "可按需求选择合适层次。版本号、节点与回退为演示样例。"
+}
+</script></section>
+</main></body></html>

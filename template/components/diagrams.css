@@ -1,0 +1,42 @@
+.diagram-node { animation: diagram-enter 480ms ease-out both; animation-delay:calc(var(--step,0) * 75ms); }
+@keyframes diagram-enter { from {opacity:0;translate:0 12px} to {opacity:1;translate:0 0} }
+.diagram-caption { margin-top:20px; }
+.architecture { text-align:center; }
+.architecture-input,.architecture-output { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:12px; }
+.architecture-hub { display:inline-grid; gap:6px; background:var(--chapter-dark); color:white; border:1px solid var(--chapter-color); border-radius:16px; padding:16px 72px; box-shadow:0 0 28px color-mix(in srgb,var(--chapter-color) 34%,transparent); }
+.architecture-stem { width:3px; height:25px; margin:auto; background:var(--chapter-color); }
+.architecture-lanes { display:grid; grid-template-columns:repeat(var(--lanes),minmax(0,1fr)); gap:15px; position:relative; }
+.architecture-lanes::before { content:"";position:absolute; top:-4px;left:12%;right:12%;height:3px;background:var(--chapter-color); }
+.architecture-lane { text-align:left; border-top:4px solid var(--chapter-color); min-height:208px; }
+.architecture-lane p { margin-top:10px; }
+.architecture-lane .lane-output { color:var(--ink); font-weight:750; }
+.architecture-lane details { margin-top:9px; }
+.architecture-lane summary { font-size:19px; }
+.tool-list { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; padding-top:6px; }
+.tool-list li { font-size:17px; }
+.relation-map { position:relative; height:728px; }
+.diagram-wires { position:absolute; width:100%; height:100%; inset:0; overflow:visible; pointer-events:none; }
+.relation-map line { stroke-width:2; opacity:.7; }
+.relation-hub { position:absolute; transform:translate(-50%,-50%); left:50%; top:49%; width:310px; text-align:center; padding:34px 18px; border-radius:50%; background:var(--chapter-dark); color:white; border:2px solid var(--chapter-color); box-shadow:0 0 0 18px var(--soft); }
+.relation-node { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:280px; border-left:5px solid var(--group-color); padding:16px 20px; }
+.relation-node p { margin-top:4px; }
+.relation-legend { display:flex; gap:24px; justify-content:center; }
+.relation-legend span { padding-left:10px; font-size:20px; border-left:4px solid var(--group-color); color:var(--muted); }
+.workflow-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.workflow-diagram { position:relative; height:535px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); gap:180px 120px; padding:30px 70px; }
+.workflow-node { position:relative; align-self:center; min-height:130px; }
+.workflow-node p { margin-top:10px; }
+.workflow-diagram .diagram-wires { animation:wire-in 850ms ease-out both; }
+@keyframes wire-in { from {opacity:0} to {opacity:1} }
+.workflow-diagram .diagram-wires path:not(defs *) { fill:none; stroke:var(--chapter-color); stroke-width:5; }
+.workflow-diagram .diagram-wires path.feedback { stroke:var(--accent); stroke-dasharray:11 8; }
+.maturity-ladder { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:13px; margin-top:12px; }
+.maturity-step { height:var(--height); border-top:5px solid var(--chapter-color); }
+.maturity-step p,.version-node p { margin-top:8px; }
+.step-number { color:var(--chapter-color); font-size:28px; font-weight:900; }
+.timeline { margin-top:16px; }
+.version-track { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin-top:12px; position:relative; }
+.version-track::before { content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--chapter-color); }
+.version-node { border-left:3px solid var(--chapter-color); padding:0 15px 10px; }
+.version-node b { display:inline-block; color:white; background:var(--chapter-dark); padding:3px 12px; border-radius:10px; margin-bottom:10px; }
+.rollback { border-top:2px dashed var(--accent); padding-top:10px; margin-top:8px; }

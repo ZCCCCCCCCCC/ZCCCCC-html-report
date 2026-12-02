@@ -166,6 +166,64 @@ async (page) => {
             }
         });
     }
+    if (options.suite === "g06") {
+        await run("G06-architecture", "四条并行路、协作中枢和产出层", async () => {
+            await open("生产路径架构");
+            assert(await slide.locator(".architecture-lane").count() === 4, "Four lanes were lost");
+            assert(await slide.getByRole("heading", {name:"协作中枢"}).isVisible() &&
+                await slide.getByRole("heading", {name:"产出层"}).isVisible(), "Missing architecture layer");
+            await slide.getByText("查看接口示例").click();
+            assert(await slide.locator(".tool-list:visible li").count() === 4, "Four tool interfaces required");
+            await page.waitForTimeout(720);
+            await image("architecture");
+            return fits();
+        });
+        await run("G06-context", "八节点和三组及动效结束后的空间分离", async () => {
+            await open("上下文关系图");
+            await page.waitForTimeout(1150);
+            assert(await slide.locator(".relation-map line").count() === 8 &&
+                await slide.locator(".relation-legend span").count() === 3, "Expected 8 edges / 3 groups");
+            const rects = await slide.locator(".relation-node").evaluateAll(nodes => nodes.map(node => {
+                const box = node.getBoundingClientRect();
+                return {left:box.left,top:box.top,right:box.right,bottom:box.bottom,opacity:getComputedStyle(node).opacity};
+            }));
+            const overlap = rects.some((a, index) => rects.slice(index+1).some(b =>
+                a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+            assert(rects.length === 8 && !overlap && rects.every(box=>box.opacity==="1"), "Nodes overlap or stayed invisible");
+            await image("context");
+            return fits();
+        });
+        await run("G06-workflow", "六阶段折返流程、分支与反馈及重播", async () => {
+            await open("流程与反馈");
+            await page.waitForTimeout(1040);
+            assert(await slide.locator(".workflow-node").count() === 6 &&
+                await slide.locator("path.feedback").count() === 2, "Missing stages or feedback/decision wires");
+            await image("workflow");
+            const label = await active();
+            const button = slide.getByRole("button", {name:"重播流程"});
+            await button.focus();
+            await page.keyboard.press("Space");
+            const restarted = await slide.locator(".workflow-node").first().evaluate(node =>
+                node.getAnimations().some(animation => animation.playState === "running"));
+            assert(restarted && await active() === label, "Flow replay was not local");
+            return fits();
+        });
+        await run("G06-maturity", "四级动态阶梯及回退表达；减动效仍可阅读", async () => {
+            await page.emulateMedia({reducedMotion:"reduce"});
+            try {
+                await open("成熟度与版本");
+                await page.waitForTimeout(100);
+                const steps = await slide.locator(".maturity-step").evaluateAll(nodes => nodes.map(node =>
+                    [node.clientHeight,Number.parseFloat(getComputedStyle(node).animationDuration),getComputedStyle(node).opacity]));
+                assert(steps.length === 4 && steps.every((step,index) =>
+                    (!index || step[0] > steps[index-1][0]) && step[1] < 0.01 && step[2] === "1"), "Ladder or reduced motion");
+                assert(await slide.locator(".version-node").count() === 4 &&
+                    (await slide.locator(".rollback").textContent()).includes("v0.4 → v0.3"), "Version rollback not shown");
+                await image("maturity-versions");
+                return fits();
+            } finally { await page.emulateMedia({reducedMotion:null}); }
+        });
+    }
     await run("NET-" + options.suite, "无意外请求或脚本异常", () => {
         assert(!errors.length, errors.join("\n"));
         return {errors};

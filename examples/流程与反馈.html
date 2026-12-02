@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>流程与反馈</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/diagrams.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/diagrams.js"></script>
+</head><body class="report-page" data-theme="dark" style="--chapter-color:#22d3ee;--chapter-dark:#155e75"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">流程与反馈</h1><p class="sample-note">示例 · 结构与情景仅用于演示</p></header>
+<section data-component="workflow"><div data-view></div><script type="application/json">
+{
+  "steps": [
+    {
+      "title": "需求讨论",
+      "detail": "澄清任务目标与业务背景。",
+      "column": 1,
+      "row": 1
+    },
+    {
+      "title": "任务拆解",
+      "detail": "梳理步骤、资料和责任人。",
+      "column": 2,
+      "row": 1
+    },
+    {
+      "title": "方案确认",
+      "detail": "人工确认可执行范围。",
+      "column": 3,
+      "row": 1
+    },
+    {
+      "title": "分步执行",
+      "detail": "按确认内容形成阶段产物。",
+      "column": 3,
+      "row": 2
+    },
+    {
+      "title": "校核反馈",
+      "detail": "复核依据、范围和完成情况。",
+      "column": 2,
+      "row": 2
+    },
+    {
+      "title": "成果交付",
+      "detail": "验收、归档与复用。",
+      "column": 1,
+      "row": 2
+    }
+  ],
+  "edges": [
+    {
+      "path": "M545 104H662"
+    },
+    {
+      "path": "M1138 104H1255"
+    },
+    {
+      "path": "M1731 104H1762V431H1732"
+    },
+    {
+      "path": "M1254 431H1139"
+    },
+    {
+      "path": "M661 431H545"
+    },
+    {
+      "kind": "feedback",
+      "path": "M905 499V522H1490V499"
+    },
+    {
+      "kind": "feedback",
+      "path": "M1500 38V13H905V38"
+    }
+  ],
+  "branch": "分支 · 方案未确认时返回拆解",
+  "feedback": "回路 · 校核发现问题时回到执行",
+  "note": "业务判断、方案确认和最终验收由人工负责。虚线代表分支及复核回路。"
+}
+</script></section>
+</main></body></html>

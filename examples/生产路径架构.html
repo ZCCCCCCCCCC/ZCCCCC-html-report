@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>生产路径架构</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/diagrams.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/diagrams.js"></script>
+</head><body class="report-page" data-theme="dark" style="--chapter-color:#22d3ee;--chapter-dark:#155e75"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">生产路径架构</h1><p class="sample-note">示例 · 结构与情景仅用于演示</p></header>
+<section data-component="architecture"><div data-view></div><script type="application/json">
+{
+  "input": "专业知识与实际生产需求 · 设计、建模、资料分析、成果表达",
+  "hub": "协作中枢",
+  "hubDetail": "讨论目标、研究资料、拆解任务、确认方案",
+  "lanes": [
+    {
+      "title": "直接生产",
+      "detail": "根据批准素材提炼、表达与成稿。",
+      "result": "汇报稿 / 效果示意"
+    },
+    {
+      "title": "辅助开发",
+      "detail": "从需求到版本管理、测试及迭代。",
+      "result": "轻量工具 / 可维护应用"
+    },
+    {
+      "title": "可复用工作流",
+      "detail": "把成熟规则参数化、编排和复用。",
+      "result": "模板流程 / 批量辅助"
+    },
+    {
+      "title": "专业软件调用",
+      "detail": "Agent 理解并拆解，经 MCP 或软件 API 调用适配器。",
+      "result": "模型 / 图纸 / 对象处理",
+      "tools": [
+        "Rhino 适配接口",
+        "Blender 适配接口",
+        "3ds Max 插件",
+        "CAD 专业接口"
+      ]
+    }
+  ],
+  "outputs": [
+    "交付成果",
+    "专业小工具",
+    "可复用流程",
+    "共享应用入口"
+  ],
+  "note": "并行路径可按任务组合。专业软件调用需核验适配器与权限，输出由人工校核。"
+}
+</script></section>
+</main></body></html>

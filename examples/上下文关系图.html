@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>上下文关系图</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<link rel="stylesheet" href="../template/components/cards.css"><link rel="stylesheet" href="../template/components/diagrams.css">
+<link rel="stylesheet" href="../template/page-behavior.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/core.js"></script>
+<script defer src="../template/components/diagrams.js"></script>
+</head><body class="report-page" data-theme="light" style="--chapter-color:#6366f1;--chapter-dark:#4338ca"><main class="slide-container">
+<header class="component-head"><h1 class="ppt-title">上下文关系图</h1><p class="sample-note">示例 · 结构与情景仅用于演示</p></header>
+<section data-component="relation"><div data-view></div><script type="application/json">
+{
+  "center": {
+    "title": "工作上下文",
+    "detail": "提供必要且获准的信息"
+  },
+  "groups": [
+    {
+      "id": "who",
+      "label": "身份 / 时间 / 地点",
+      "color": "#2563eb"
+    },
+    {
+      "id": "basis",
+      "label": "背景 / 依据",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "result",
+      "label": "目标 / 约束 / 输出",
+      "color": "#047857"
+    }
+  ],
+  "nodes": [
+    {
+      "title": "身份",
+      "detail": "角色与专业职责",
+      "group": "who"
+    },
+    {
+      "title": "时间",
+      "detail": "当前阶段与时间节点",
+      "group": "who"
+    },
+    {
+      "title": "地点",
+      "detail": "区域及适用环境",
+      "group": "who"
+    },
+    {
+      "title": "背景",
+      "detail": "现况和待解决事项",
+      "group": "basis"
+    },
+    {
+      "title": "依据",
+      "detail": "规范与历史资料",
+      "group": "basis"
+    },
+    {
+      "title": "目标",
+      "detail": "问题和预期效果",
+      "group": "result"
+    },
+    {
+      "title": "约束",
+      "detail": "技术、权限与保密",
+      "group": "result"
+    },
+    {
+      "title": "输出",
+      "detail": "成果形式和质量",
+      "group": "result"
+    }
+  ],
+  "note": "依据任务实际需要选取节点；无需逐项填写。"
+}
+</script></section>
+</main></body></html>
