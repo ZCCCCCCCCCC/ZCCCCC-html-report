@@ -17,7 +17,7 @@
 在对话中输入：
 
 ```
-/ZCCCCC-html-report
+@zccccc-html-report
 ```
 
 ## 两种使用模式
@@ -68,6 +68,15 @@
 | "把第三章改成深色风格" | 重写该章内容页背景，从浅色渐变 → 深色 |
 | "封面标题改成 XXX" | 修改 `C00-01-封面.html` |
 | "导出图片" | 用浏览器打开，截图（1920×1080 正好是标准分辨率） |
+
+## 离线装配与校验
+
+```powershell
+python tools/stage-examples.py dist/report-demo --components
+python tools/check-assets.py dist/report-demo --public
+```
+
+省略 `--components` 时只装配九个基础示例。定制汇报可从 `examples/components.json` 选择与需求相近的示例，所需组件脚本位于 `template/components/`。交付时将入口、页面、CSS、JS、媒体和字体一起复制。
 
 ## 注意事项
 

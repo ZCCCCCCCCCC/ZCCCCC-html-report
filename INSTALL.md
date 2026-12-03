@@ -1,59 +1,27 @@
-# ZCCCCC-html-report — 安装说明
+# ZCCCCC-html-report 安装
 
-## 方式一：直接复制（推荐）
+在自己选定的位置用 Git 检出 [源码仓库](https://github.com/ZCCCCCCCCCC/ZCCCCC-html-report)。保留这个目录作为源码入口。
 
-```bash
-# 将整个 skill 目录复制到 Claude Code 的 skills 目录
-cp -r ./ZCCCCC-html-report ~/.claude/skills/ZCCCCC-html-report
-```
+## Windows
 
-Windows PowerShell：
+以 PowerShell 建立目录联接。先将 `$source` 替换为源码仓库实际路径。如果技能入口已经存在，先检查其仓库状态并归档有效成果，再建立联接。
 
 ```powershell
-Copy-Item -Recurse "./ZCCCCC-html-report" "$env:USERPROFILE\.claude\skills\ZCCCCC-html-report"
+$source = 'D:\MySkills\ZCCCCC-html-report'
+$skills = Join-Path $env:USERPROFILE '.codex\skills'
+New-Item -ItemType Directory -Path $skills -Force | Out-Null
+New-Item -ItemType Junction -Path (Join-Path $skills 'ZCCCCC-html-report') -Target $source
 ```
 
-复制后重启 Claude Code（或刷新 skill 列表），即可使用。
+如已配置 `CODEX_HOME`，使用其下的 `skills` 目录。Claude Code 的目录为 `~/.claude/skills`。不支持目录联接的场合可复制发布副本，并在升级时同步更新。
 
-## 方式二：符号链接（开发调试用）
-
-Windows（管理员权限）：
-
-```powershell
-New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\ZCCCCC-html-report" -Target "D:\your-path\ZCCCCC-html-report"
-```
-
-macOS/Linux：
+## macOS 和 Linux
 
 ```bash
-ln -s /path/to/ZCCCCC-html-report ~/.claude/skills/ZCCCCC-html-report
+mkdir -p ~/.codex/skills
+ln -s /path/to/ZCCCCC-html-report ~/.codex/skills/ZCCCCC-html-report
 ```
 
-好处：修改源文件立即生效，无需重新复制。
+## 核对
 
-## 验证
-
-在 Claude Code 中输入：
-
-```
-/ZCCCCC-html-report
-```
-
-或者对话中说"帮我列一下ZCCCCC-html-report skill有哪些功能"，如果 AI 能正常回答说明安装成功。
-
-## 目录结构
-
-```
-~/.claude/skills/ZCCCCC-html-report/
-├── SKILL.md          ← 必须，skill 主定义
-├── usage.md          ← 调用方式说明
-├── conventions.md    ← 幻灯片制作规范
-├── template/         ← 新建汇报模板
-└── examples/         ← 参考示例页
-```
-
-## 卸载
-
-```bash
-rm -rf ~/.claude/skills/ZCCCCC-html-report
-```
+检查技能入口下能否读取 `SKILL.md`、`template/index.html` 和 `examples/components.json`。在 Codex 的新对话中选择 `zccccc-html-report` 即可调用。

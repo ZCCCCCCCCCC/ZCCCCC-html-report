@@ -1,6 +1,6 @@
 ---
-name: ZCCCCC-html-report
-description: Use when the user asks for an HTML-based presentation, PPT替代, 网页演示, HTML汇报, 幻灯片, or any multi-slide report designed for formal presentation (正式汇报). This skill provides a fixed-canvas (1920×1080) iframe-based player framework with sidebar navigation, keyboard controls, laser pointer, and 10 transition effects. Triggers include keywords like "HTML汇报", "网页PPT", "做一份汇报", "演示文稿", "slide deck", "正式汇报", "工作汇报", "技术分享".
+name: zccccc-html-report
+description: 制作用于正式演示的多页 HTML 汇报、网页 PPT 或离线演示。使用固定 1920×1080 画布、侧栏导航与页内交互，也支持显式启用滚动的长页。包含媒体展示、图表、榜单、计算器、流程图与案例交互组件。
 ---
 
 # ZCCCCC HTML Report Framework
@@ -9,7 +9,7 @@ description: Use when the user asks for an HTML-based presentation, PPT替代, �
 
 A professional HTML presentation framework designed to replace PowerPoint for formal business reporting. Architecture: a **player shell** (`index.html`) loads individual **slide pages** (1920×1080 HTML files) into an iframe with auto-scaling, sidebar chapter navigation, keyboard controls, and transition effects.
 
-**Core principle:** Fixed 1920×1080 canvas guarantees pixel-perfect layout regardless of screen size.
+**Core principle:** Use a fixed 1920×1080 canvas for most slides. Enable a scrolling mode explicitly for material that requires sustained reading.
 
 ## When to Use
 
@@ -82,7 +82,15 @@ Use when the user already has content pages (from other tools, manual writing, o
 4. Place media files in `media/`
 5. Open `index.html` in a browser
 
-### File structure for a new presentation
+### Template components and offline handoff
+
+- Run `python tools/stage-examples.py <new-folder> --components` to assemble the nine base examples and the component examples catalogued in `examples/components.json`.
+- Select a nearby example from the catalog when adding cards, rankings, calculators, diagrams, tabs, comparison sliders, or media. Copy its local scripts and CSS together, and replace the sample JSON with project data.
+- Set `bridge: true` for pages that load `player-bridge.js`. Use `mode: "scroll"` only for intended long pages.
+- Record media in `assets/manifest.json` and run `python tools/check-assets.py <project-folder>`. For a public package, also use `--public` and review all included documents, figures and examples before publishing.
+- Keep presentation content and media in the report project. Load `conventions.md` for markup and design details or `usage.md` for commands.
+
+## File structure for a new presentation
 
 ```
 my-report/

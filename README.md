@@ -22,6 +22,17 @@ python tools/check-assets.py dist/demo --public
 
 目录链接填写真实 `href`，可用 `data-report-slide="C01-01"` 指向已配置页码。直接打开目录页面时使用原链接，播放器内用统一导航更新高亮和页码。
 
+## 组件示例
+
+`template/components/` 包含品牌与选型卡片、榜单和费用计算器、流程与架构图、案例与文件页签、图片对比及媒体图库。使用时从就近的示例复用结构与 CSS，替换演示数据。
+
+```powershell
+python tools/stage-examples.py dist/components --components
+python tools/check-assets.py dist/components --public
+```
+
+`examples/components.json` 列出 15 个组件示例。默认装配只生成九个基础示例。含组件的演示包含本地媒体及合成数据，复制整个输出目录即可离线打开。
+
 ## 资源检查与浏览器回归
 
 用 `assets/manifest.json` 记录本地媒体的 ID、路径、来源、版本、授权、可见性和状态。缺失或受限项写明占位说明。音视频、图像及海报文件需登记后才能通过离线包检查。运行 `tools/check-assets.py` 会验证本地引用、缺失文件、跨目录路径、外部依赖及公开包边界。整理发布资源时，可用 `--public-index` 导出公开字段，再用 `--public --forbidden-text-file <内部敏感来源清单>` 校验实际公开目录。公开包仅携带脱敏清单和允许公开的文件。
@@ -37,19 +48,7 @@ QA 使用 Node.js、Playwright CLI 和相应的本机浏览器，自动在回环
 
 ## 安装
 
-```bash
-# 直接复制
-cp -r ./ZCCCCC-html-report ~/.claude/skills/
-
-# 或符号链接（开发调试用）
-ln -s /path/to/ZCCCCC-html-report ~/.claude/skills/
-```
-
-Windows：
-
-```powershell
-Copy-Item -Recurse "./ZCCCCC-html-report" "$env:USERPROFILE\.claude\skills\ZCCCCC-html-report"
-```
+建议保留一个源码仓库，再从 Codex 或 Claude Code 的技能目录建立引用。Windows 可使用目录联接，macOS 和 Linux 可使用符号链接。详见 [INSTALL.md](INSTALL.md)。
 
 ## 使用
 
@@ -60,7 +59,7 @@ Copy-Item -Recurse "./ZCCCCC-html-report" "$env:USERPROFILE\.claude\skills\ZCCCC
 或显式调用：
 
 ```
-/ZCCCCC-html-report
+@zccccc-html-report
 ```
 
 ## 两种工作模式
