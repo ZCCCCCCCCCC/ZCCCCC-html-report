@@ -1,6 +1,8 @@
 /* Keep the original animation styles for normal presentation playback. */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    :root:not([data-report-motion="full"]) *,
+    :root:not([data-report-motion="full"]) *::before,
+    :root:not([data-report-motion="full"]) *::after {
         animation-duration: 0.01ms !important;
         animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
@@ -8,3 +10,14 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* Start opted-in page animations after the player commits the visible iframe. */
+:root[data-report-animated]:not([data-report-visible]) *,
+:root[data-report-animated]:not([data-report-visible]) *::before,
+:root[data-report-animated]:not([data-report-visible]) *::after,
+:root[data-report-animated][data-report-motion="reduce"] *,
+:root[data-report-animated][data-report-motion="reduce"] *::before,
+:root[data-report-animated][data-report-motion="reduce"] *::after {
+    animation-name: none !important;
+}
+:root[data-report-animated][data-report-motion="reduce"] .particle { display: none; }

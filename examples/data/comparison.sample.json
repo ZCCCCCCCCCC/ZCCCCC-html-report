@@ -1,5 +1,6 @@
 {
   "useAssetManifest": true,
+  "autoSweep": true,
   "groups": [
     {
       "label": "平面图 A",
@@ -20,7 +21,7 @@
       "altBefore": "平面图 B 原图示意",
       "altAfter": "平面图 B 优化色彩示意",
       "need": "在不同示意图组间切换。",
-      "approach": "切换后滑块回到 50%。",
+      "approach": "切换后从原图滑到优化图，再回到 50%。",
       "value": "每组单独核对，不混淆原图与优化图。"
     },
     {

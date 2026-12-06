@@ -44,7 +44,7 @@ python tools/stage-examples.py dist/components --components
 python tools/check-assets.py dist/components --public
 ```
 
-`examples/components.json` 列出 15 个组件示例。默认装配只生成九个基础示例。含组件的演示包含本地媒体及合成数据，复制整个输出目录即可离线打开。
+`examples/components.json` 列出 17 个组件示例，新增可直接复制的工程案例和离线三维页、独立 HTML 内嵌页，同视角对比页支持自动卷帘。详见 [展示组件和页内动画](docs/interactive-components.md)。默认装配只生成九个基础示例。含组件的演示包含本地媒体及合成数据，复制整个输出目录即可离线打开。
 
 ## 资源检查与浏览器回归
 

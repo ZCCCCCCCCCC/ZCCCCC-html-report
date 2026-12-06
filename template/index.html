@@ -49,7 +49,7 @@
         }
 
         .nav-controls {
-            padding: 8px 16px; display: flex; justify-content: flex-end;
+            padding: 8px 16px; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.03);
             background: rgba(255, 255, 255, 0.01);
         }
@@ -269,8 +269,8 @@
         </div>
         <div class="nav-controls">
             <select class="effect-selector" id="effect-selector" aria-label="页面转场效果" onchange="saveEffect(this.value)">
-                <option value="blur" selected>2. 空间模糊 (推荐)</option>
-                <option value="none">1. 无动效</option>
+                <option value="none" selected>1. 无动效</option>
+                <option value="blur">2. 空间模糊</option>
                 <option value="shutter">3. 赛博快门</option>
                 <option value="glitch">4. 数字脉冲</option>
                 <option value="slide">5. 极简推移</option>
@@ -279,6 +279,11 @@
                 <option value="wipe">8. 对角擦除</option>
                 <option value="dissolve">9. 量子消散</option>
                 <option value="matrix">10. 矩阵扫描</option>
+            </select>
+            <select class="effect-selector" id="page-motion-selector" aria-label="页内动画" onchange="savePageMotion(this.value)">
+                <option value="full" selected>页内动画：完整</option>
+                <option value="auto">页内动画：跟随系统</option>
+                <option value="reduce">页内动画：减少</option>
             </select>
             <button class="toggle-all-btn" onclick="toggleAllChapters()" id="toggle-all-btn">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">

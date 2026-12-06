@@ -90,6 +90,7 @@ Use when the user supplies a design reference, or wants the same assistant to pl
 
 - Run `python tools/stage-examples.py <new-folder> --components` to assemble the nine base examples and the component examples catalogued in `examples/components.json`.
 - Select a nearby example from the catalog when adding cards, rankings, calculators, diagrams, tabs, comparison sliders, or media. Copy its local scripts and CSS together, and replace the sample JSON with project data.
+- Load [interactive-components.md](docs/interactive-components.md) for offline GLB, the reusable case study, embedded HTML with lifecycle controls, automatic before/after reveals, and cover/chapter/closing animation.
 - Set `bridge: true` for pages that load `player-bridge.js`. Use `mode: "scroll"` only for intended long pages.
 - Record media in `assets/manifest.json` and run `python tools/check-assets.py <project-folder>`. For a public package, also use `--public` and review all included documents, figures and examples before publishing.
 - Keep presentation content and media in the report project. Load `conventions.md` for markup and design details or `usage.md` for commands.
@@ -206,8 +207,8 @@ Use explicit `mode: "scroll"` for the chart catalog, dashboard or long report. I
 ### Transition effects (10 total)
 Selected via dropdown in sidebar, persisted to localStorage:
 
-1. 空间模糊 (blur) — default, recommended
-2. 无动效 (none)
+1. 无动效 (none) — default; page animations are independent
+2. 空间模糊 (blur)
 3. 赛博快门 (shutter) — horizontal split + beam sweep
 4. 数字脉冲 (glitch) — hue shift + skew
 5. 极简推移 (slide)

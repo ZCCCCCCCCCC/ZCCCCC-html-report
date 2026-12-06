@@ -13,5 +13,7 @@
   {"group":"G08","title":"同视角图片对比","file":"同视角图片对比.html"},
   {"group":"G08","title":"媒体与软件预览","file":"媒体与软件预览.html"},
   {"group":"G08","title":"交付成果","file":"交付成果.html"},
-  {"group":"G08","title":"七项案例图库","file":"七项案例图库.html"}
+  {"group":"G08","title":"七项案例图库","file":"七项案例图库.html"},
+  {"group":"G09","title":"工程案例与三维","file":"工程案例与三维.html"},
+  {"group":"G09","title":"页内 HTML 交互","file":"页内HTML交互.html"}
 ]

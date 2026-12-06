@@ -56,6 +56,65 @@
                 position.textContent = range.value + "%";
                 range.setAttribute("aria-valuetext", "原图 " + range.value + "%");
             }
+            const autoSweep = item.autoSweep ?? data.autoSweep ?? false;
+            let motionFrame = 0;
+            let stillWaiting = true;
+            let detach = () => {};
+            function stopSweep() {
+                stillWaiting = false;
+                cancelAnimationFrame(motionFrame);
+                window.dataset.sweepState = "settled";
+                detach();
+            }
+            function startSweep() {
+                if (!stillWaiting || !autoSweep) return;
+                if (!window.isConnected) { stopSweep(); return; }
+                const root = document.documentElement;
+                if (root.dataset.reportMotion === "reduce" ||
+                    (!root.dataset.reportMotion && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+                    stopSweep();
+                    return;
+                }
+                stillWaiting = false;
+                window.dataset.sweepState = "playing";
+                range.value = 100;
+                update();
+                const start = performance.now();
+                const ease = t => (1 - Math.cos(t * Math.PI)) / 2;
+                function tick(now) {
+                    if (!window.isConnected) { stopSweep(); return; }
+                    const t = now - start;
+                    if (t < 240) range.value = 100;
+                    else if (t < 1050) range.value = Math.round(100 * (1 - ease((t - 240) / 810)));
+                    else if (t < 1400) range.value = 0;
+                    else if (t < 2000) range.value = Math.round(50 * ease((t - 1400) / 600));
+                    else { range.value = 50; update(); stopSweep(); return; }
+                    update();
+                    motionFrame = requestAnimationFrame(tick);
+                }
+                motionFrame = requestAnimationFrame(tick);
+            }
+            if (autoSweep) {
+                window.dataset.sweepState = "waiting";
+                const cancelForMotion = () => {
+                    if (document.documentElement.dataset.reportMotion === "reduce") {
+                        range.value = 50; update(); stopSweep();
+                    }
+                };
+                document.addEventListener("report:visible", startSweep);
+                document.addEventListener("report:hidden", stopSweep);
+                document.addEventListener("report:motion", cancelForMotion);
+                detach = () => {
+                    document.removeEventListener("report:visible", startSweep);
+                    document.removeEventListener("report:hidden", stopSweep);
+                    document.removeEventListener("report:motion", cancelForMotion);
+                };
+                requestAnimationFrame(() => {
+                    if (!window.isConnected) { stopSweep(); return; }
+                    if (document.documentElement.hasAttribute("data-report-visible") || globalThis === globalThis.parent) startSweep();
+                });
+                range.addEventListener("focus", stopSweep);
+            } else window.dataset.sweepState = "settled";
             function move(event) {
                 const box = window.getBoundingClientRect();
                 range.value = Math.round(Math.max(0,Math.min(100, (event.clientX-box.left)*100/box.width)));
@@ -71,7 +130,7 @@
             window.addEventListener("pointermove", event => {
                 if (window.hasPointerCapture(event.pointerId)) move(event);
             });
-            range.addEventListener("input", update);
+            range.addEventListener("input", () => { stopSweep(); update(); });
             update();
             return el("div",{class:"media-split"},el("article",{class:"glass-card comparison"},
                 window,el("div",{class:"comparison-control"},el("span",{},"原图比例"),range,position),notice),aside);

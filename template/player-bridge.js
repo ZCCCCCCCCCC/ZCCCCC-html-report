@@ -63,16 +63,55 @@
         return location.protocol === "file:" ? "*" : location.origin;
     }
 
-    window.ReportBridge = { channel, actions, keyAction, bind, localOrigin, targetOrigin };
-    if (window === window.parent) return;
+    const root = document.documentElement;
+    const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let motion = "full";
+    function dispatch(name) { document.dispatchEvent(new Event("report:" + name)); }
+    function setMotion(value) {
+        motion = ["auto", "full", "reduce"].includes(value) ? value : "full";
+        root.dataset.reportMotion = motion === "reduce" || (motion === "auto" && systemMotion.matches) ? "reduce" : "full";
+        dispatch("motion");
+    }
+    function showPage() {
+        if (root.hasAttribute("data-report-visible")) return;
+        root.dataset.reportVisible = "";
+        dispatch("visible");
+        if (root.dataset.reportMotion === "full") dispatch("animate");
+    }
+    function hidePage() {
+        if (!root.hasAttribute("data-report-visible")) return;
+        delete root.dataset.reportVisible;
+        dispatch("hidden");
+    }
+    function savedMotion() {
+        try { return localStorage.getItem("report_page_motion") || "full"; }
+        catch { return "full"; }
+    }
+    window.ReportBridge = { channel, actions, keyAction, bind, localOrigin, targetOrigin, savedMotion };
+    systemMotion.addEventListener("change", () => setMotion(motion));
+    window.addEventListener("pagehide", hidePage);
+    window.addEventListener("pageshow", () => { if (window === window.parent) showPage(); });
+    if (window === window.parent) {
+        setMotion(savedMotion());
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showPage, {once:true});
+        else queueMicrotask(showPage);
+        return;
+    }
 
     let connection;
     window.addEventListener("message", event => {
         const data = event.data;
         if (event.source !== window.parent || !localOrigin(event.origin) ||
-            data?.channel !== channel || data.type !== "connect" || typeof data.token !== "string") return;
+            data?.channel !== channel || typeof data.token !== "string") return;
+        if (connection?.token === data.token) {
+            if (data.type === "visible") { showPage(); return; }
+            if (data.type === "hidden") { hidePage(); return; }
+            if (data.type === "motion") { setMotion(data.motion); return; }
+        }
+        if (data.type !== "connect") return;
         if (!connection) {
             connection = data;
+            setMotion(data.motion);
             bind(document, {
                 mode: data.mode,
                 links: data.links,

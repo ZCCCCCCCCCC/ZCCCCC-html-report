@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>回放示例</title>
+<style>
+body{font:20px system-ui;color:#e0f2fe;background:#0c2840;margin:0;padding:32px}
+main{margin:0 auto;max-width:1000px} h1{font-size:29px}
+.scene{height:170px;display:grid;align-items:center;position:relative;overflow:hidden;border-radius:12px;background:#153d55}
+.scene:before{content:"";border-top:3px dashed #88a8bf;width:100%;position:absolute}
+i{background:#67e8f9;border-radius:50%;width:18px;height:18px;position:absolute;left:0;box-shadow:0 0 20px #22d3ee}
+label{display:block;margin:22px 0} input{width:100%} button{font:inherit;padding:6px 14px}
+</style></head><body><main><h1>道路运行回放 · 合成示例</h1><p>拖动进度条或使用方向键查看不同时间点。</p>
+<div class="scene" aria-hidden="true"><i></i></div>
+<label>时间进度 <input type="range" min="0" max="100" value="0"></label>
+<button type="button">播放</button> <output>0%</output>
+</main><script>
+const slider=document.querySelector("input"), cursor=document.querySelector("i"), status=document.querySelector("output"), control=document.querySelector("button");
+let timer;
+function render(){cursor.style.left="calc(" + slider.value + "% - " + Number(slider.value)*.18 + "px)";status.value=slider.value+"%";}
+function setPlaying(next){
+ clearInterval(timer); timer=null;
+ control.textContent=next?"暂停":"播放";
+ if(next) timer=setInterval(()=>{slider.value=(Number(slider.value)+1)%101;render();},115);
+}
+slider.oninput=render; control.onclick=()=>setPlaying(!timer);
+document.addEventListener("report-embed:play",()=>setPlaying(true));
+document.addEventListener("report-embed:pause",()=>setPlaying(false));
+</script><script>
+(() => {
+  "use strict";
+  const channel = "report-embed-v1";
+  if (window === window.parent) return;
+  function ready() { window.parent.postMessage({channel, type:"ready"}, "*"); }
+  window.addEventListener("message", event => {
+    const msg = event.data;
+    if (event.source !== window.parent || msg?.channel !== channel) return;
+    if (msg.type === "probe") ready();
+    if (msg.type === "play" || msg.type === "pause")
+      document.dispatchEvent(new Event("report-embed:" + msg.type));
+  });
+  ready();
+})();
+
+</script></body></html>

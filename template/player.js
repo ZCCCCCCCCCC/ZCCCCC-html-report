@@ -5,6 +5,8 @@ const navigation = document.getElementById("nav-content");
 const sidebar = document.getElementById("sidebar");
 const statusBanner = document.getElementById("player-status");
 const effectSelector = document.getElementById("effect-selector");
+const pageMotionSelector = document.getElementById("page-motion-selector");
+let pageMotion = ReportBridge.savedMotion();
 const shutter = document.getElementById("shutter");
 const matrix = document.getElementById("matrix");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,6 +36,9 @@ function reflectChapters() {
 function initNav() {
     const savedEffect = localStorage.getItem("ppt_fx");
     if ([...effectSelector.options].some(option => option.value === savedEffect)) effectSelector.value = savedEffect;
+    if (pageMotionSelector && [...pageMotionSelector.options].some(option => option.value === pageMotion)) {
+        pageMotionSelector.value = pageMotion;
+    }
     navigation.replaceChildren();
     flatPages = [];
     for (const [chapterIndex, chapter] of structure.entries()) {
@@ -170,7 +175,7 @@ function preparePage(request) {
     }
     if (slide.bridge || childBridge) {
         frame.contentWindow.postMessage({ channel: ReportBridge.channel, type: "connect", token,
-            mode: slide.mode, links }, ReportBridge.targetOrigin());
+            mode: slide.mode, links, motion: pageMotion }, ReportBridge.targetOrigin());
         if (slide.bridge) return;
     }
     startTransition(request);
@@ -210,6 +215,7 @@ function commitPage(request) {
     if (request !== pending) return;
     const { frame, index, slide, token, effect } = request;
     pending = null;
+    sendSlideState(currentFrame, activeToken, "hidden");
     currentFrame.remove();
     currentFrame = frame;
     activeToken = token;
@@ -229,6 +235,9 @@ function commitPage(request) {
     if (!sidebar.inert) slide.item.scrollIntoView({ block: "nearest" });
     sessionStorage.setItem("ppt_last_idx", String(index));
     viewport.removeAttribute("aria-busy");
+    requestAnimationFrame(() => {
+        if (frame === currentFrame) sendSlideState(frame, token, "visible");
+    });
 
     if (effect === "none") return;
     if (effect === "shutter") {
@@ -263,6 +272,18 @@ window.addEventListener("message", event => {
         handleMessage(message);
     }
 });
+
+function sendSlideState(frame, token, type) {
+    if (frame?.contentWindow && token) frame.contentWindow.postMessage({
+        channel: ReportBridge.channel, type, token, motion: pageMotion
+    }, ReportBridge.targetOrigin());
+}
+function savePageMotion(value) {
+    pageMotion = value;
+    try { localStorage.setItem("report_page_motion", value); } catch {}
+    sendSlideState(currentFrame, activeToken, "motion");
+    sendSlideState(pending?.frame, pending?.token, "motion");
+}
 
 function saveEffect(value) { localStorage.setItem("ppt_fx", value); }
 function nextPage() { loadPage((pending?.index ?? currentIndex) + 1); }

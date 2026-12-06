@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>工程案例与三维</title>
+<link rel="stylesheet" href="../template/tailwind.css"><link rel="stylesheet" href="../template/fonts.css">
+<style>html,body{margin:0}.slide-container{width:1920px;height:1080px;overflow:hidden}</style>
+<link rel="stylesheet" href="../template/components/model-case.css">
+<script defer src="../template/player-bridge.js"></script><script defer src="../template/components/model-three.js"></script><script defer src="../template/components/model-viewer.js"></script></head>
+<body><main class="slide-container model-case">
+<h1>工程案例与三维</h1>
+<p class="model-sub">输入 → 过程 → 成果 → 人工复核｜通用案例页（合成示例，不是实际工程成果）</p>
+<div class="model-layout">
+<section class="model-card"><h2>01 / 原始输入</h2>
+<svg class="model-input-svg" viewBox="0 0 350 230" role="img" aria-label="合成三跨构件草图"><path d="M28 70H322V151H28ZM28 110H322M75 52V168M175 52V168M275 52V168" fill="none" stroke="#386991" stroke-width="3"/><g fill="#386991"><circle cx="75" cy="110" r="8"/><circle cx="175" cy="110" r="8"/><circle cx="275" cy="110" r="8"/></g><path d="M28 192H322M28 183V201M322 183V201" stroke="#829eb8" stroke-width="2"/><text x="175" y="218" fill="#386991" text-anchor="middle" font-size="15">构件轴线与控制点</text></svg>
+<p>准备布置草图、柱位及控制尺寸。示意图仅表达数据关系，不代表设计标准。</p>
+<h2>02 / 建模过程</h2><ol><li>确定轴线与构件边界</li><li>按规则生成并分组</li><li>核对体量关系与落位</li></ol></section>
+<section class="model-card"><h2>03 / 三维成果</h2>
+<div data-report-model data-model-demo data-state="idle" data-report-local-keys>
+<div class="model-stage"><svg class="model-poster" viewBox="0 0 500 265" role="img" aria-label="合成构件的静态示意">
+<path d="M80 185l247-48 92 40-251 52z" fill="#b5c6d6"/><path d="M112 116l224-46 66 28-226 46z" fill="#4784b3"/><path d="M176 144l226-46v17l-226 46z" fill="#286289"/><path d="M112 116l64 28v17l-64-28z" fill="#3d769c"/><path d="M190 156v51m85-68v51m86-70v51m-235-38v51m81-68v51m86-69v51" stroke="#5d7084" stroke-width="8"/><path d="M182 128l216-45m-280 18l218-46" stroke="#2f9289" stroke-width="5"/>
+<text x="250" y="248" fill="#386991" text-anchor="middle" font-size="15">静态成果示意</text></svg><div class="model-canvas" data-model-canvas></div></div>
+<div class="model-controls"><button type="button" data-model-view="whole">整体</button><button type="button" data-model-view="front">立面</button><button type="button" data-model-view="top">俯视</button><button type="button" data-model-reset>复位</button><label>本地 GLB <input type="file" accept=".glb,model/gltf-binary" data-model-file></label></div>
+<p class="model-status" role="status" data-model-status>静态预览，可离线打开。</p>
+</div></section>
+<section class="model-card"><h2>04 / 人工复核</h2><ol><li>轴线和柱位与输入一致</li><li>视角切换后构件关系清楚</li><li>同一模型可转动、缩放、复位</li><li>无法加载三维时仍可看静态图</li></ol><p>此示例支持自包含、无外部合成资源的标准 GLB 文件；仅用于演示查看。</p></section>
+</div><p class="model-summary">复用时替换事实、草图和模型；保留结论、证据与复核的阅读顺序。</p>
+</main></body></html>

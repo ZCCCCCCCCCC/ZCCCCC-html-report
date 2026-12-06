@@ -296,7 +296,8 @@ async (page) => {
             const group = slide.getByRole("tablist", {name:"同视角图组"});
             const slider = slide.getByRole("slider", {name:"原图可见比例"});
             const before = await active();
-            assert(await slider.inputValue() === "50", "Invalid initial position");
+            await slide.locator('.compare-window[data-sweep-state="settled"]').waitFor();
+        assert(await slider.inputValue() === "50", "Automatic comparison did not settle at 50");
             const sizes = await slide.locator(".compare-window img").evaluateAll(imgs =>
                 imgs.map(img => [img.naturalWidth,img.naturalHeight]));
             assert(sizes.length === 2 && sizes.every(([width,height]) => width === 1280 && height === 640),
@@ -313,7 +314,8 @@ async (page) => {
             assert(Number(await slider.inputValue()) === mouse-1 && await active() === before, "Range arrow was not local");
             await image("compare-drag");
             await group.getByRole("tab", {name:"平面图 B"}).click();
-            assert(await slider.inputValue() === "50" && await slide.locator('img[src*="view-b"]').count() === 2, "Switching pairs retained the former view");
+            await slide.locator('.compare-window[data-sweep-state="settled"]').waitFor();
+        assert(await slider.inputValue() === "50" && await slide.locator('img[src*="view-b"]').count() === 2, "Switching pairs retained the former view");
             const cdp = await page.context().newCDPSession(page);
             try {
                 await cdp.send("Emulation.setTouchEmulationEnabled", {enabled:true,maxTouchPoints:1});
