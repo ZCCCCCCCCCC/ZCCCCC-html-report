@@ -22,6 +22,19 @@ python tools/check-assets.py dist/demo --public
 
 目录链接填写真实 `href`，可用 `data-report-slide="C01-01"` 指向已配置页码。直接打开目录页面时使用原链接，播放器内用统一导航更新高亮和页码。
 
+## 逐页协作：从参考图到可编辑 HTML
+
+只需页码、这页想讲清的一句话和素材位置。同一个 AI 可负责策划、按需出参考图和 HTML；参考图定版式，真实照片、CAD、模型和视频单独接入。先审一页样板，再逐页推进。详见 [逐页工作流](docs/reference-to-slide.md)。
+
+## 离线演示交付
+
+```powershell
+python tools/stage-examples.py dist/share-demo --components
+python tools/pack-report.py dist/share-demo dist/share-demo.zip --public
+```
+
+正式课件也可用同一条打包命令。保留播放页、字体及离线媒体，排除制作目录、源工程和 Git 历史；打包前检查实际发出的目录。输出必须在演示目录外，不覆盖同名包。解压后双击「点此开始演示.html」。自定义的页面脚本、CSS 等请放入 `pages/assets/` 或 `assets/`。只有可公开的素材才用 `--public` 并按实际接收人复核。手机 PDF 单独由最终 HTML 渲染成静态预览，不保留交互。
+
 ## 组件示例
 
 `template/components/` 包含品牌与选型卡片、榜单和费用计算器、流程与架构图、案例与文件页签、图片对比及媒体图库。使用时从就近的示例复用结构与 CSS，替换演示数据。

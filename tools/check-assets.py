@@ -22,7 +22,7 @@ SENSITIVE = re.compile(
 FETCH_TAGS = {
     "audio": ("src",), "embed": ("src",), "iframe": ("src",), "img": ("src",),
     "input": ("src",), "object": ("data",), "script": ("src",), "source": ("src",),
-    "track": ("src",), "video": ("src", "poster"),
+    "track": ("src",), "video": ("src", "poster", "data-src"),
 }
 MEDIA_TAGS = {"audio", "img", "source", "track", "video"}
 LOAD_REL = {"stylesheet", "preload", "modulepreload", "icon", "manifest", "prefetch", "preconnect", "dns-prefetch"}

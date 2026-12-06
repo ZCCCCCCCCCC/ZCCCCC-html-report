@@ -72,6 +72,10 @@ Use when the user already has content pages (from other tools, manual writing, o
 
 **Step 4 — Verify.** Open `index.html` and check navigation, scaling, transitions.
 
+### Workflow C: Reference to Editable Slide（参考图高保真）
+
+Use when the user supplies a design reference, or wants the same assistant to plan, make an optional mockup, and build HTML. Start with the target audience, a single message per page, and actual evidence. Make one approved sample first. Recreate structure and controls in native HTML/CSS/JS or SVG; never use the full reference as a slide background. Keep actual inputs and outputs, explicit placeholders and static fallbacks. See [reference-to-slide.md](docs/reference-to-slide.md) for the page brief, review, and delivery.
+
 ### Scaffold a new presentation (quick reference)
 
 1. Copy `template/` to a new project directory, or run `python tools/stage-examples.py <new-folder>` for the full nine-page offline demo
